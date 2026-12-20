@@ -40,6 +40,7 @@
     <div id="notis"></div>
     <ul id="senarai" class="list"></ul>
     <button id="uSambung" class="lanjut" hidden></button>
+    <div id="doaHari"></div>
     <div class="row2">
       <button class="btn" id="kongsi"><svg class="i"><use href="#i-share"/></svg>Kongsi waktu hari ini</button>
       <button class="btn ghost" id="pasang" hidden>Pasang aplikasi</button>
@@ -138,6 +139,17 @@
   <p class="src">Sudut dikira dari utara benar ikut arah jam. Kompas telefon boleh tersasar beberapa darjah; bandingkan dengan arah kiblat masjid atau surau berhampiran.</p>
 </section>
 
+<section id="p-ibadah" class="page pad">
+  <h1>Ibadah</h1>
+  <div id="ibMenu" class="menu"></div>
+  <p class="src" id="ibStatus"></p>
+</section>
+
+<section id="p-isi" class="page">
+  <header class="qbar"><button id="iBack" aria-label="Kembali"><svg class="i"><use href="#i-back"/></svg></button><span><b id="iTajuk"></b></span><button id="iBesar" class="abs" aria-label="Besarkan tulisan">A+</button></header>
+  <div id="isi" class="isi"></div>
+</section>
+
 <section id="p-tasbih" class="page pad">
   <h1>Tasbih digital</h1>
   <label class="f"><span>Pilih zikir</span><select id="tZikir"></select></label>
@@ -173,7 +185,7 @@
   <button data-go="utama" class="on"><svg class="i"><use href="#i-home"/></svg>Utama</button>
   <button data-go="quran"><svg class="i"><use href="#i-book"/></svg>Al-Quran</button>
   <button data-go="kiblat"><svg class="i"><use href="#i-comp"/></svg>Kiblat</button>
-  <button data-go="tasbih"><svg class="i"><use href="#i-bead"/></svg>Tasbih</button>
+  <button data-go="ibadah"><svg class="i"><use href="#i-hand"/></svg>Ibadah</button>
   <button data-go="lagi"><svg class="i"><use href="#i-more"/></svg>Lagi</button>
 </nav>
 
@@ -211,6 +223,10 @@
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-slid" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></symbol>
 <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-5-6 5z"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M12 21V9M12 13C10 10 8 6 6.5 3.5c-1 1 .5 5 .5 7.5L3.5 14l5 7H12M12 13c2-3 4-7 5.5-9.5 1 1-.5 5-.5 7.5l3.5 3-5 7H12"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.5 9.5l2 2M19.5 9.5l-2 2M8 21.5h8"/></symbol>
+<symbol id="i-janazah" viewBox="0 0 24 24"><path d="M5 21V10c0-3 5-4 7-7 2 3 7 4 7 7v11zM9 21v-6h6v6"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
 </defs></svg>
 <audio id="qa" preload="none"></audio>
@@ -218,5 +234,7 @@
 <script src="q-data.js"></script>
 <script src="quran.js"></script>
 <script src="alat.js"></script>
+<script src="kandungan.js"></script>
+<script src="ibadah.js"></script>
 </body>
 </html>

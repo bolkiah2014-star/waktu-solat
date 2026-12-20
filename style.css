@@ -150,3 +150,35 @@ body.adaPemain #toast{bottom:calc(140px + env(safe-area-inset-bottom))}
 .tkira:active .tbg{fill:var(--soft)}.tkira span{position:relative}.tkira b{display:block;font:500 4.6rem/1 Kufi,Fig,sans-serif;font-variant-numeric:tabular-nums}.tkira small{color:var(--mute)}
 #tSej .line{min-height:36px}
 .menu button{display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:76px;border-bottom:1px solid var(--line);padding:8px 4px}.menu b,.menu small{display:block}.menu small{color:var(--mute)}.menu .i{width:28px;height:28px;color:var(--em)}
+
+/* ===== Fasa 3 ===== */
+.isi{padding:14px 16px 24px;--bs:1}
+.abs{font-weight:600}
+.kad{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 6px;margin:12px 0}
+.kad header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.kad h3{font-size:1.05rem;font-weight:600}
+.ul{color:var(--em);white-space:nowrap}
+.kad .ar,.guru .ar{font-size:calc(1.6rem*var(--bs,1));line-height:2.1;text-align:right;margin:8px 0}
+.ar.aq{font-family:AQ,Amiri,serif}
+.kad .ru,.guru .ru{color:var(--em);margin:6px 0;font-size:calc(1rem*var(--bs,1))}.kad .ms,.guru .ms{font-size:calc(1rem*var(--bs,1))}
+.nota{font-size:.92rem;color:var(--mute);margin-top:6px}
+.kad footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px}.kad footer small{flex:1 1 130px;color:var(--mute)}
+.semak,.sah{font-size:.8rem;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.semak{background:#f6e2b3;color:#5d3f00}.sah{background:var(--soft);color:var(--em)}
+.kad .act{display:flex}.kad .act button{width:44px;display:grid;place-items:center;color:var(--mute)}.kad .act .on{color:var(--gold)}.kad .act .on .i{fill:currentColor}
+.pl{padding-left:1.3em;margin:8px 0}.pl li{margin:7px 0;font-size:calc(1rem*var(--bs,1))}.pl li::marker{color:var(--em);font-weight:600}
+.isi h2:first-child{margin-top:6px}
+.isi .seg button{padding:6px 8px;font-size:.92rem;line-height:1.2}
+.gl{display:flex;justify-content:space-between;align-items:center;color:var(--mute)}.gl button{color:var(--em);font-weight:600}
+.guru{padding:4px 0 12px}.guru+.guru{border-top:1px solid var(--line);padding-top:14px}.guru h2{margin:8px 0}.guru .src{margin-top:8px}
+.besar .guru .ar{font-size:calc(2rem*var(--bs,1))}.besar .ru,.besar .ms,.besar .pl li{font-size:calc(1.15rem*var(--bs,1))}
+.gbar{position:sticky;bottom:calc(65px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);margin-top:8px}
+.gbar>.btn{flex:1}.gbar>button:not(.btn){width:48px;height:48px;display:grid;place-items:center;background:var(--soft);border-radius:12px}.gbar button:disabled{opacity:.35;cursor:default}
+#gK{flex-wrap:wrap;gap:0 5px;font-size:1.15rem;min-height:64px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#gK small{flex-basis:100%;font-size:.8rem;font-weight:500}
+.pusing .i{transform:rotate(180deg)}
+.tamat{text-align:center;padding:50px 0}.tamat .btn{margin-top:18px}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dua button{border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;min-height:54px;padding:6px}.dua .on{background:var(--em);color:var(--onem);border-color:var(--em)}
+.jz{display:block;width:100%;max-width:360px;margin:10px auto}.jz text{font:600 13px Fig,sans-serif;text-anchor:middle;fill:var(--mute)}.j1{fill:var(--card);stroke:var(--mute);stroke-width:1.5}.j2{fill:var(--mute)}.j3{fill:var(--em)}.j4{stroke:var(--em);stroke-width:2;stroke-dasharray:3 3}.j5{fill:var(--line)}
+.asma{list-style:none;padding:0}.asma li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}.asma span{flex:1}.asma span b,.asma small{display:block}.asma small{color:var(--mute)}.asma .ar{order:3;font-size:1.5rem;font-weight:400;line-height:1.8;text-align:right}
+.no .i{width:18px;height:18px}
+body.adaPemain .gbar{bottom:calc(117px + env(safe-area-inset-bottom))}
+.isi .sub{margin-bottom:10px}
