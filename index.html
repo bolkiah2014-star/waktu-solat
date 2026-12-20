@@ -37,6 +37,7 @@
   </header>
   <div class="sheet">
     <div class="dates"><span id="tMasihi"></span><span id="tHijri"></span></div>
+    <div id="umum"></div>
     <div id="notis"></div>
     <ul id="senarai" class="list"></ul>
     <button id="uSambung" class="lanjut" hidden></button>
@@ -150,6 +151,29 @@
   <div id="isi" class="isi"></div>
 </section>
 
+<section id="p-poster" class="page pad">
+  <h1>Penjana poster</h1>
+  <div class="chips" id="oJenis"></div>
+  <label class="f" id="oPilihW" hidden><span id="oPilihL">Pilih</span><select id="oPilih"></select></label>
+  <div class="oprev"><canvas id="oKanvas"></canvas></div>
+  <div class="seg" id="oSaiz"><button data-v="1:1">1:1</button><button data-v="4:5">4:5</button><button data-v="9:16">9:16</button><button data-v="A4">A4</button></div>
+  <h2>Templat</h2>
+  <div class="otpl" id="oTpl"></div>
+  <h2>Warna</h2>
+  <div class="opal" id="oPal"></div>
+  <h2>Teks</h2>
+  <label class="f"><span>Tajuk</span><input type="text" id="oT" maxlength="90"></label>
+  <label class="f"><span>Teks Arab</span><textarea id="oA" dir="rtl" lang="ar" rows="2" class="oar"></textarea></label>
+  <label class="f"><span>Isi</span><textarea id="oX" rows="4"></textarea></label>
+  <label class="f"><span>Sumber atau catatan kecil</span><input type="text" id="oS" maxlength="120"></label>
+  <label class="f"><span>Nama di bahagian bawah</span><input type="text" id="oN" maxlength="80" placeholder="Nama sekolah, surau atau keluarga"></label>
+  <div class="two"><label class="btn ghost file">Pilih logo<input type="file" id="oLogo" accept="image/*"></label><label class="btn ghost file">Gambar latar<input type="file" id="oLatar" accept="image/*"></label></div>
+  <p class="row2"><button class="btn ghost" id="oBuang" hidden>Buang logo dan latar</button></p>
+  <h2>Simpan</h2>
+  <div class="two otiga"><button class="btn" data-o="png">PNG</button><button class="btn" data-o="jpg">JPG</button><button class="btn" data-o="pdf">PDF</button></div>
+  <button class="btn wide gold" id="oKongsi">Kongsi poster</button>
+</section>
+
 <section id="p-tasbih" class="page pad">
   <h1>Tasbih digital</h1>
   <label class="f"><span>Pilih zikir</span><select id="tZikir"></select></label>
@@ -167,6 +191,7 @@
 <section id="p-lagi" class="page pad">
   <h1>Lagi</h1>
   <div class="menu">
+    <button data-go="poster"><svg class="i"><use href="#i-img"/></svg><span><b>Penjana poster</b><small>Waktu solat, doa, hadis dan ucapan</small></span></button>
     <button data-go="jadual"><svg class="i"><use href="#i-cal"/></svg><span><b>Jadual waktu solat</b><small>7 hari, sebulan, cetak dan kalendar telefon</small></span></button>
     <button data-go="azan"><svg class="i"><use href="#i-bell"/></svg><span><b>Azan dan peringatan</b><small>Pilihan azan bagi setiap waktu</small></span></button>
     <button data-go="zon"><svg class="i"><use href="#i-pin"/></svg><span><b>Zon dan tetapan</b><small>Lokasi, format masa dan tema</small></span></button>
@@ -227,14 +252,19 @@
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.5 9.5l2 2M19.5 9.5l-2 2M8 21.5h8"/></symbol>
 <symbol id="i-janazah" viewBox="0 0 24 24"><path d="M5 21V10c0-3 5-4 7-7 2 3 7 4 7 7v11zM9 21v-6h6v6"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 16l5-5 4 4 2-2 5 5M15 9.5h.01"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
 </defs></svg>
 <audio id="qa" preload="none"></audio>
+<script src="tetapan.js"></script>
 <script src="app.js"></script>
 <script src="q-data.js"></script>
 <script src="quran.js"></script>
 <script src="alat.js"></script>
 <script src="kandungan.js"></script>
+<script src="harian.js"></script>
+<script src="awan.js"></script>
 <script src="ibadah.js"></script>
+<script src="poster.js"></script>
 </body>
 </html>

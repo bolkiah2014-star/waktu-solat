@@ -182,3 +182,15 @@ body.adaPemain #toast{bottom:calc(140px + env(safe-area-inset-bottom))}
 .no .i{width:18px;height:18px}
 body.adaPemain .gbar{bottom:calc(117px + env(safe-area-inset-bottom))}
 .isi .sub{margin-bottom:10px}
+
+/* ===== Fasa 4 ===== */
+.tz-isi{white-space:pre-line;margin-top:8px}
+.umum{display:flex;gap:8px;background:var(--soft);border-radius:12px;padding:12px 4px 12px 14px;margin-bottom:12px}.umum div{flex:1}.umum p{white-space:pre-line}.umum a{display:inline-block;color:var(--em);font-weight:600;padding:8px 0}.umum button{width:44px;display:grid;place-items:center;flex:none}
+#doaHari h2{margin-top:24px}
+.chips .on{background:var(--em);color:var(--onem)}
+.oprev{display:grid;place-items:center;margin:8px 0 12px}.oprev canvas{max-width:100%;max-height:62vh;border-radius:8px;box-shadow:0 2px 14px #0003}
+.otpl{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px}.otpl button{flex:none;text-align:center;font-size:.85rem;font-weight:600}.otpl canvas{display:block;width:84px;height:105px;border-radius:8px;border:3px solid transparent}.otpl .on canvas{border-color:var(--gold)}.otpl .on{color:var(--em)}
+.opal{display:flex;flex-wrap:wrap;gap:10px}.opal button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center}.opal i{width:14px;height:14px;border-radius:50%}.opal .on{border-color:var(--gold);outline:2px solid var(--em)}
+textarea,input[type=text]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;font:inherit;font-size:16px;color:inherit;resize:vertical}.oar{font:1.4rem/1.9 Amiri,serif!important}
+.otiga{grid-template-columns:repeat(3,1fr);margin-bottom:12px}.gold.wide{background:#e3bd62;color:#1c2a1d}
+#p-poster .file{margin-top:0}
