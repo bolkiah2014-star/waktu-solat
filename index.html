@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Waktu Solat</title>
+<meta name="description" content="Waktu solat seluruh Malaysia, kira detik dan azan.">
+<meta name="theme-color" content="#0b3b34">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Waktu Solat">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-sky="malam">
+<main id="app">
+
+<section id="p-utama" class="page on">
+  <header class="hero">
+    <div class="top">
+      <button class="zonebtn" data-go="zon"><svg class="i"><use href="#i-pin"/></svg><span><b id="zNama">Memuatkan…</b><small id="zKod"></small></span></button>
+      <span id="jam" class="jam"></span>
+    </div>
+    <div class="cd">
+      <p id="cdLabel">&nbsp;</p>
+      <p id="cdNama" class="cdnama">&nbsp;</p>
+      <p id="cdMasa" class="cdmasa" role="timer">--:--:--</p>
+      <p id="cdSemasa" class="cdsem">&nbsp;</p>
+    </div>
+    <svg class="arc" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M20 140 Q200 -70 380 140" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 6"/>
+      <g id="ticks"></g>
+      <g id="orb"><circle r="17" class="glow"/><circle r="8" class="core"/></g>
+      <path class="masjid" d="M0 150V138H62V92l4-9 4 9v46h22v-12h14v-5c0-15 18-20 20-31 2 11 20 16 20 31v5h14v12h80v-10h16v-4c0-11 12-14 14-22 2 8 14 11 14 22v4h16v10h34V100l4-9 4 9v38h66v12Z"/>
+    </svg>
+  </header>
+  <div class="sheet">
+    <div class="dates"><span id="tMasihi"></span><span id="tHijri"></span></div>
+    <div id="notis"></div>
+    <ul id="senarai" class="list"></ul>
+    <div class="row2">
+      <button class="btn" id="kongsi"><svg class="i"><use href="#i-share"/></svg>Kongsi waktu hari ini</button>
+      <button class="btn ghost" id="pasang" hidden>Pasang aplikasi</button>
+    </div>
+    <p class="src" id="sumber"></p>
+  </div>
+</section>
+
+<section id="p-jadual" class="page pad">
+  <h1>Jadual waktu solat</h1>
+  <p class="sub" id="jZon"></p>
+  <div class="seg" role="group" aria-label="Paparan"><button data-mod="minggu">7 hari</button><button data-mod="bulan" class="on">Sebulan</button></div>
+  <div class="mnav" id="mnav"><button id="mPrev" aria-label="Bulan sebelum">‹</button><b id="mNama"></b><button id="mNext" aria-label="Bulan berikut">›</button></div>
+  <div id="jadual" class="tbl"></div>
+  <div class="row2 noprint">
+    <button class="btn" id="cetak">Cetak atau simpan PDF</button>
+    <button class="btn ghost" id="ics">Simpan ke kalendar telefon</button>
+  </div>
+  <p class="src noprint">Fail kalendar mengandungi peringatan 5 waktu bagi 30 hari akan datang. Telefon akan mengingatkan walaupun aplikasi ini ditutup.</p>
+  <p class="src">Sumber: JAKIM (e-Solat)</p>
+</section>
+
+<section id="p-azan" class="page pad">
+  <h1>Azan dan peringatan</h1>
+  <div id="azanMaster" class="card master"></div>
+  <p class="note"><b>Penting:</b> azan berbunyi hanya ketika aplikasi ini terbuka di skrin. Jika ditutup, gunakan “Simpan ke kalendar telefon” di halaman Jadual.</p>
+  <label class="line card"><span><b>Kekalkan skrin menyala</b><small id="wlInfo">Sesuai untuk telefon atau tablet yang dibiarkan terbuka</small></span><input type="checkbox" class="sw" id="wl"></label>
+  <h2>Tetapan setiap waktu</h2>
+  <div id="azanList"></div>
+  <h2>Azan saya</h2>
+  <div class="card">
+    <p>Muat naik rakaman azan (MP3 atau M4A) daripada telefon, contohnya azan Makkah, Madinah atau azan Subuh. Fail disimpan dalam peranti ini dan berfungsi tanpa internet.</p>
+    <label class="btn file">Pilih fail azan<input type="file" id="fail" accept="audio/*"></label>
+    <ul id="failList" class="files"></ul>
+  </div>
+  <p class="src">Rakaman dalam talian distrim daripada AlAdhan.com. Hak cipta rakaman milik pemilik masing-masing. Nada ringkas digunakan jika tiada internet.</p>
+</section>
+
+<section id="p-zon" class="page pad">
+  <h1>Zon dan tetapan</h1>
+  <button class="btn wide" id="gps"><svg class="i"><use href="#i-pin"/></svg>Kesan lokasi saya</button>
+  <div id="gpsOut"></div>
+  <input type="search" id="cari" placeholder="Cari daerah, cth. Betong" aria-label="Cari daerah">
+  <div id="zonList"></div>
+  <h2>Paparan</h2>
+  <div class="card">
+    <div class="line"><b>Format masa</b><div class="seg sm" id="fmt"><button data-v="12">12 jam</button><button data-v="24">24 jam</button></div></div>
+    <div class="line"><b>Tema</b><div class="seg sm" id="tema"><button data-v="auto">Auto</button><button data-v="light">Cerah</button><button data-v="dark">Gelap</button></div></div>
+  </div>
+  <p class="src">Lokasi dihantar kepada api.waktusolat.app hanya apabila anda menekan butang, untuk mencari zon. Semua tetapan disimpan dalam peranti ini.</p>
+</section>
+</main>
+
+<nav class="nav" aria-label="Menu utama">
+  <button data-go="utama" class="on"><svg class="i"><use href="#i-home"/></svg>Utama</button>
+  <button data-go="jadual"><svg class="i"><use href="#i-cal"/></svg>Jadual</button>
+  <button data-go="azan"><svg class="i"><use href="#i-bell"/></svg>Azan</button>
+  <button data-go="zon"><svg class="i"><use href="#i-pin"/></svg>Zon</button>
+</nav>
+
+<div id="azanSkrin" class="azan" role="dialog" aria-modal="true" aria-labelledby="aNama" hidden>
+  <svg class="star" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke="currentColor"><rect x="-38" y="-38" width="76" height="76"/><rect x="-38" y="-38" width="76" height="76" transform="rotate(45)"/><circle r="27"/></g></svg>
+  <p id="aKecil"></p><h2 id="aNama"></h2><p id="aMasa"></p><p id="aStatus" role="status"></p>
+  <div id="aDoa" class="doa" hidden>
+    <h3>Doa selepas azan</h3>
+    <p class="ar" lang="ar" dir="rtl">اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ</p>
+    <p class="rumi">Allahumma rabba hazihid-da‘watit-tammah, wassolatil-qa’imah, ati Muhammadanil-wasilata wal-fadhilah, wab‘athhu maqaman mahmudanil-lazi wa‘adtah.</p>
+    <p>Ya Allah, Tuhan bagi seruan yang sempurna ini dan solat yang didirikan, kurniakanlah kepada Nabi Muhammad wasilah dan kelebihan, dan bangkitkanlah baginda di tempat terpuji yang telah Engkau janjikan.</p>
+    <small>Riwayat al-Bukhari, no. 614</small>
+  </div>
+  <div class="abtn"><button class="btn gold" id="aMain" hidden>Mainkan azan</button><button class="btn line2" id="aSenyap">Senyap</button><button class="btn gold" id="aHenti">Henti</button></div>
+</div>
+<div id="toast" role="status"></div>
+<audio id="au" preload="none"></audio>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 20v-7c0-4 6-5 8-10 2 5 8 6 8 10v7zM10 20v-4a2 2 0 0 1 4 0v4"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4M4 3l16 18"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c-4-5-7-8-7-12a7 7 0 0 1 14 0c0 4-3 7-7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></symbol>
+</defs></svg>
+<script src="app.js"></script>
+</body>
+</html>
