@@ -458,7 +458,7 @@ for (const k of ['fmt', 'tema']) $(k).onclick = e => { if (e.target.dataset.v) {
 if (gelap.addEventListener) gelap.addEventListener('change', paparan);
 function pergi(p) {
   document.querySelectorAll('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
-  const n = ['jadual', 'azan', 'zon', 'poster'].includes(p) ? 'lagi' : ['isi', 'tasbih'].includes(p) ? 'ibadah' : p;
+  const n = ['jadual', 'azan', 'zon', 'poster', 'jejak', 'ramadan', 'hijri', 'zakat', 'kuiz', 'kanak', 'tvset', 'cuaca', 'khutbah', 'masjid'].includes(p) ? 'lagi' : ['isi', 'tasbih'].includes(p) ? 'ibadah' : p;
   document.querySelectorAll('.nav button').forEach(b => { b.classList.toggle('on', b.dataset.go === n); if (b.dataset.go === n) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (p === 'jadual') { J = null; lukisJadual(); } if (p === 'zon') lukisZon(); window.scrollTo(0, 0);
   document.dispatchEvent(new CustomEvent('laman', { detail: p }));

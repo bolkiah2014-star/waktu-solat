@@ -40,6 +40,7 @@
     <div id="umum"></div>
     <div id="notis"></div>
     <ul id="senarai" class="list"></ul>
+    <div id="u5"></div>
     <button id="uSambung" class="lanjut" hidden></button>
     <div id="doaHari"></div>
     <div class="row2">
@@ -190,13 +191,88 @@
 
 <section id="p-lagi" class="page pad">
   <h1>Lagi</h1>
-  <div class="menu">
-    <button data-go="poster"><svg class="i"><use href="#i-img"/></svg><span><b>Penjana poster</b><small>Waktu solat, doa, hadis dan ucapan</small></span></button>
-    <button data-go="jadual"><svg class="i"><use href="#i-cal"/></svg><span><b>Jadual waktu solat</b><small>7 hari, sebulan, cetak dan kalendar telefon</small></span></button>
-    <button data-go="azan"><svg class="i"><use href="#i-bell"/></svg><span><b>Azan dan peringatan</b><small>Pilihan azan bagi setiap waktu</small></span></button>
-    <button data-go="zon"><svg class="i"><use href="#i-pin"/></svg><span><b>Zon dan tetapan</b><small>Lokasi, format masa dan tema</small></span></button>
+  <input type="search" id="gC" placeholder="Cari doa, surah, hadis atau ciri" aria-label="Cari dalam aplikasi">
+  <div id="gH"></div>
+  <div id="gM">
+  <h2>Harian</h2><div class="menu"><button data-go="jejak"><svg class="i"><use href="#i-check"/></svg><span><b>Penjejak solat dan puasa</b><small>Catatan harian, qada dan puasa ganti</small></span></button><button data-go="ramadan"><svg class="i"><use href="#i-moon"/></svg><span><b>Ramadan</b><small>Imsak, kira detik berbuka dan niat</small></span></button><button data-go="hijri"><svg class="i"><use href="#i-cal"/></svg><span><b>Kalendar Islam</b><small>Hari kebesaran Islam</small></span></button><button data-go="zakat"><svg class="i"><use href="#i-coin"/></svg><span><b>Kalkulator zakat</b><small>Simpanan, pendapatan, emas dan fitrah</small></span></button></div>
+  <h2>Info</h2><div class="menu"><button data-go="masjid"><svg class="i"><use href="#i-janazah"/></svg><span><b>Jejak Masjid</b><small>Arah ke Masjid Baharu Maludam dan masjid berdekatan</small></span></button><button data-go="khutbah"><svg class="i"><use href="#i-book"/></svg><span><b>Khutbah Jumaat</b><small>Teks mingguan Majlis Islam Sarawak</small></span></button><button data-go="cuaca"><svg class="i"><use href="#i-awan"/></svg><span><b>Cuaca</b><small>Hari ini dan 7 hari akan datang</small></span></button><button data-pd="p:infozakat"><svg class="i"><use href="#i-coin"/></svg><span><b>Info zakat</b><small>Syarat, jenis dan penerima</small></span></button><button data-pd="p:inforamadan"><svg class="i"><use href="#i-moon"/></svg><span><b>Info Ramadan</b><small>Rukun puasa dan perkara yang membatalkannya</small></span></button><button data-pd="p:umrah"><svg class="i"><use href="#i-kaabah"/></svg><span><b>Panduan umrah</b><small>Rukun, wajib dan langkah</small></span></button><button data-pd="p:haji"><svg class="i"><use href="#i-kaabah"/></svg><span><b>Panduan haji</b><small>Rukun, wajib dan perjalanan ibadah</small></span></button></div>
+  <h2>Belajar</h2><div class="menu"><button data-go="kuiz"><svg class="i"><use href="#i-quiz"/></svg><span><b>Kuiz Islam</b><small>Kanak-kanak dan umum</small></span></button><button data-go="kanak"><svg class="i"><use href="#i-star"/></svg><span><b>Sudut kanak-kanak</b><small>Huruf Jawi dan hafazan surah pendek</small></span></button></div>
+  <h2>Alat</h2><div class="menu"><button data-go="poster"><svg class="i"><use href="#i-img"/></svg><span><b>Penjana poster</b><small>Waktu solat, doa, hadis dan ucapan</small></span></button><button data-go="tvset"><svg class="i"><use href="#i-tv"/></svg><span><b>Paparan surau dan TV</b><small>Jam besar, iqamah dan slaid</small></span></button></div>
+  <h2>Tetapan</h2><div class="menu"><button data-go="jadual"><svg class="i"><use href="#i-cal"/></svg><span><b>Jadual waktu solat</b><small>7 hari, sebulan, cetak dan kalendar telefon</small></span></button><button data-go="azan"><svg class="i"><use href="#i-bell"/></svg><span><b>Azan dan peringatan</b><small>Pilihan azan bagi setiap waktu</small></span></button><button data-go="zon"><svg class="i"><use href="#i-pin"/></svg><span><b>Zon dan tetapan</b><small>Lokasi, format masa dan tema</small></span></button></div>
+  <div class="card"><b>Sandaran data</b><p>Simpan tetapan, penanda, penjejak dan kemajuan khatam ke dalam satu fail. Azan yang dimuat naik tidak termasuk.</p><div class="two"><button class="btn" id="sdE">Simpan sandaran</button><label class="btn ghost file">Pulihkan<input type="file" id="sdI" accept=".json,application/json"></label></div></div>
   </div>
 </section>
+
+<section id="p-khutbah" class="page pad">
+  <h1>Khutbah Jumaat</h1><div id="khIni" class="zkh kh"></div><p class="row2"><button class="btn ghost" id="khSegar">Semak khutbah terkini</button></p><div id="khT"></div><div id="khL"></div>
+  <p class="src">Teks khutbah ialah hak Majlis Islam Sarawak dan dibuka dari portal rasminya.</p>
+</section>
+
+<section id="p-masjid" class="page pad">
+  <h1>Jejak Masjid</h1>
+  <h2>Masjid utama</h2><div id="mjU" class="card"></div>
+  <h2>Masjid dan surau berdekatan</h2>
+  <button class="btn wide" id="mjG"><svg class="i"><use href="#i-pin"/></svg>Cari di sekitar saya</button><p id="mjS" class="sub" role="status"></p>
+  <div id="mjL"></div>
+  <p class="row2"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=masjid+surau+berdekatan" target="_blank" rel="noopener">Cari lagi di Google Maps</a></p>
+  <h2>Lawatan saya</h2><div id="mjR" class="card"></div>
+  <p class="src">Lokasi anda dihantar kepada OpenStreetMap hanya apabila butang carian ditekan. Data peta: © penyumbang OpenStreetMap. Sahkan laluan sebelum memulakan perjalanan.</p>
+</section>
+
+<section id="p-cuaca" class="page pad">
+  <h1>Cuaca</h1><p class="sub" id="cuLok"></p><div id="cuIsi"></div>
+  <div class="row2"><button class="btn" id="cuSegar">Kemas kini</button><button class="btn ghost" id="cuGps">Guna lokasi tepat saya</button></div>
+  <p class="row2"><a class="btn ghost" href="https://www.met.gov.my/" target="_blank" rel="noopener">Amaran rasmi MET Malaysia</a></p>
+</section>
+
+<section id="p-jejak" class="page pad">
+  <h1>Penjejak solat</h1>
+  <div class="mnav"><button id="jjPrev" aria-label="Hari sebelum">‹</button><b id="jjTarikh"></b><button id="jjNext" aria-label="Hari berikut">›</button></div>
+  <div id="jjSolat"></div><div id="jjStat" class="card"></div>
+  <h2>Puasa</h2><div id="jjPuasa" class="card"></div>
+  <h2>Baki solat qada</h2><div id="jjQada" class="card"></div>
+  <p class="src">Catatan ini disimpan dalam peranti anda sahaja.</p>
+</section>
+
+<section id="p-hijri" class="page pad">
+  <h1>Kalendar Islam</h1>
+  <div class="mnav"><button id="hjPrev" aria-label="Bulan sebelum">‹</button><span class="tc"><b id="hjNama"></b><small id="hjHijri" class="sub"></small></span><button id="hjNext" aria-label="Bulan berikut">›</button></div>
+  <div id="hjGrid"></div><h2>Hari kebesaran bulan ini</h2><div id="hjAcara"></div>
+  <p class="row2"><button class="btn" id="hjTahun">Papar hari kebesaran setahun</button></p><div id="hjSenarai"></div>
+  <p class="src">Tarikh mengikut jadual JAKIM dan tertakluk kepada pengumuman rasmi, terutamanya Ramadan, Aidilfitri dan Aidiladha. Cuti umum berbeza mengikut negeri.</p>
+</section>
+
+<section id="p-ramadan" class="page pad">
+  <h1>Ramadan</h1>
+  <div id="rmKira" class="lanjut ram" hidden><small></small><b></b></div><div id="rmInfo"></div>
+  <div id="rmDoa"></div>
+  <h2>Tarawih dan witir</h2><ul class="pl"><li>Solat tarawih: “Sahaja aku solat sunat tarawih dua rakaat kerana Allah Taala.”</li><li>Dilakukan selepas solat Isyak, dua rakaat setiap kali salam, kemudian diakhiri dengan witir.</li></ul>
+  <h2>Jadual imsak dan berbuka</h2><div id="rmJadual" class="tbl"></div>
+  <p class="src">Sumber: JAKIM (e-Solat). Imsak ialah peringatan; puasa bermula apabila masuk waktu Subuh.</p>
+</section>
+
+<section id="p-zakat" class="page pad">
+  <h1>Kalkulator zakat</h1><div class="chips" id="zkJ"></div><div id="zkB" class="card"></div><div id="zkH" class="zkh" role="status"></div><p class="src" id="zkSrc"></p>
+</section>
+
+<section id="p-kuiz" class="page pad"><h1>Kuiz Islam</h1><div id="kzIsi"></div></section>
+
+<section id="p-kanak" class="page pad">
+  <h1>Sudut kanak-kanak</h1><h2>Kenali huruf Jawi</h2><p id="jwB"></p><div id="jwBesar" class="jwb" aria-live="polite"></div><div id="jwGrid" class="jwg" dir="rtl"></div>
+  <h2>Hafazan surah pendek</h2><p id="hfN" class="sub"></p><div id="hfL" class="card"></div>
+</section>
+
+<section id="p-tvset" class="page pad">
+  <h1>Paparan surau dan TV</h1><p>Buka halaman ini pada TV, komputer atau tablet surau. Paparan menunjukkan jam besar, waktu solat, kira detik iqamah dan slaid.</p>
+  <p class="row2"><button class="btn wide" id="tvMula">Mula paparan penuh</button></p>
+  <label class="f"><span>Nama masjid atau surau</span><input type="text" id="tvNama" maxlength="80"></label>
+  <label class="f"><span>Mesej sendiri, satu setiap baris</span><textarea id="tvMesej" rows="3" maxlength="2000"></textarea></label>
+  <div class="two" id="tvIq"></div>
+  <div class="two"><label class="f"><span>Tempoh solat, skrin gelap (minit)</span><input type="number" id="tvSolat" min="1" max="60" inputmode="numeric"></label><label class="f"><span>Tukar slaid setiap (saat)</span><input type="number" id="tvSlaid" min="5" max="120" inputmode="numeric"></label></div>
+  <div class="tri" id="tvJ"></div>
+  <p class="src">Aktifkan azan di halaman Azan jika mahu azan berkumandang. Pada hari Jumaat, skrin khutbah dan solat dipaparkan selama 45 minit.</p>
+</section>
+<footer class="kaki noprint"><p id="online" role="status" hidden><i></i><b id="onN">0</b> pengguna sedang online</p>About: <a href="mailto:bolkiah2014@gmail.com">bolkiah2014@gmail.com</a></footer>
 </main>
 
 <div id="player" class="player" hidden>
@@ -206,6 +282,7 @@
   <button id="plInfo" class="plinfo"></button>
   <button id="plX" aria-label="Tutup pemain"><svg class="i"><use href="#i-x"/></svg></button>
 </div>
+<div id="tv" class="tv" hidden><header><b id="tvTajuk"></b><button id="tvX" aria-label="Tutup paparan"><svg class="i"><use href="#i-x"/></svg></button></header><div class="tvj"><span id="tvJam"></span><small id="tvSaat"></small></div><p id="tvTarikh"></p><p id="tvKira" class="tvk"></p><div id="tvSl" class="tvsl"></div><div id="tvW" class="tvw"></div><div id="tvGelap" class="tvg"></div></div>
 <nav class="nav" aria-label="Menu utama">
   <button data-go="utama" class="on"><svg class="i"><use href="#i-home"/></svg>Utama</button>
   <button data-go="quran"><svg class="i"><use href="#i-book"/></svg>Al-Quran</button>
@@ -253,6 +330,19 @@
 <symbol id="i-sun" viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.5 9.5l2 2M19.5 9.5l-2 2M8 21.5h8"/></symbol>
 <symbol id="i-janazah" viewBox="0 0 24 24"><path d="M5 21V10c0-3 5-4 7-7 2 3 7 4 7 7v11zM9 21v-6h6v6"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 16l5-5 4 4 2-2 5 5M15 9.5h.01"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 15A8 8 0 1 1 10 4a7 7 0 0 0 9 11zM17 4v4M15 6h4"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .8-1 1.7M12 17h.01"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></symbol>
+<symbol id="i-main" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+<symbol id="i-henti" viewBox="0 0 24 24"><path d="M7 7h10v10H7z" fill="currentColor"/></symbol>
+<symbol id="i-suara" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-salin" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+<symbol id="i-awan" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 18z"/></symbol>
+<symbol id="i-hujan" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3"/></symbol>
+<symbol id="i-petir" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 14M12.5 11l-3 5h4l-2 5"/></symbol>
+<symbol id="i-mentari" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol>
+<symbol id="i-kaabah" viewBox="0 0 24 24"><path d="M4 7l8-3 8 3v11l-8 3-8-3zM4 11l8 3 8-3M12 14v7"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
 </defs></svg>
 <audio id="qa" preload="none"></audio>
@@ -263,8 +353,11 @@
 <script src="alat.js"></script>
 <script src="kandungan.js"></script>
 <script src="harian.js"></script>
+<script src="kuiz.js"></script>
 <script src="awan.js"></script>
 <script src="ibadah.js"></script>
 <script src="poster.js"></script>
+<script src="lanjut.js"></script>
+<script src="info.js"></script>
 </body>
 </html>

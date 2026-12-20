@@ -1,6 +1,7 @@
 'use strict';
 /* ========== IBADAH: wirid, zikir, doa, Asmaul Husna, panduan ========== */
 const Y = Object.assign({ suka: [], besar: 1, j: 'L', g: 0, im: 0 }, ls.get('ws:ibadah', {}));
+const SZ = [[.88, 'Kecil'], [1, 'Sederhana'], [1.3, 'Besar']]; if (!SZ.some(x => x[0] === Y.besar)) Y.besar = 1;
 const ysimpan = () => ls.set('ws:ibadah', Y);
 const pecah = x => { const [k, n] = x.split(':'); return { k, n: n ? +n : ISI[k].n }; };
 
@@ -8,17 +9,20 @@ async function kongsiTeks(x) {
   if (navigator.share) { try { await navigator.share({ text: x }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(x); toast('Teks disalin'); } catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(x), '_blank', 'noopener'); }
 }
+async function salinTeks(x) { try { await navigator.clipboard.writeText(x); toast('Teks disalin'); } catch (e) { const t = document.createElement('textarea'); t.value = x; document.body.append(t); t.select(); try { document.execCommand('copy'); toast('Teks disalin'); } catch (z) { toast('Teks tidak dapat disalin'); } t.remove(); } }
 const teksB = d => `${d.isi ? `<p class="ms tz-isi">${esc(d.isi)}</p>` : ''}${d.ar ? `<p class="ar${d.q || d.isi ? ' aq' : ''}" lang="ar" dir="rtl">${esc(d.ar)}</p>` : ''}${d.ru ? `<p class="ru">${esc(d.ru)}</p>` : ''}<p class="ms">${esc(d.ms)}</p>${d.nota ? `<p class="nota">${esc(d.nota)}</p>` : ''}`;
-function kad(k, n) {
+const butangMain = (k, t) => `<button class="main" data-y="dengar" data-k="${k}" aria-pressed="false" aria-label="Dengar bacaan">${ik('main')}${ik('henti')}${t || ''}</button>`;
+function kad(k, n, umum) {
   const d = cariK(k), u = n || d.n || 1, s = Y.suka.includes(k);
-  return `<article class="kad" data-k="${k}"><header><h3>${esc(d.t)}</h3>${u > 1 ? `<b class="ul">${u} kali</b>` : ''}</header>${teksB(d)}<footer><small>${esc(d.src)}</small>${lencana(k)}<span class="act"><button data-y="suka" class="${s ? 'on' : ''}" aria-pressed="${s}" aria-label="Kegemaran">${ik('star')}</button><button data-y="poster" aria-label="Jadikan poster">${ik('img')}</button><button data-y="kongsi" aria-label="Kongsi">${ik('share')}</button></span></footer></article>`;
+  return `<article class="kad" data-k="${k}"><header><h3>${esc(d.t)}</h3>${u > 1 ? `<b class="ul">${u} kali</b>` : ''}${d.ar ? butangMain(k, 'Dengar') : ''}</header>${teksB(d)}<footer><small>${esc(d.src)}</small>${umum ? '<span class="sah">Doa umum</span>' : ''}${lencana(k)}<span class="act"><button data-y="salin" aria-label="Salin teks">${ik('salin')}</button><button data-y="suka" class="${s ? 'on' : ''}" aria-pressed="${s}" aria-label="Kegemaran">${ik('star')}</button><button data-y="poster" aria-label="Jadikan poster">${ik('img')}</button><button data-y="kongsi" aria-label="Kongsi">${ik('share')}</button></span></footer></article>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-y]'); if (!b) return;
   const k = b.closest('[data-k]').dataset.k, d = cariK(k);
   if (b.dataset.y === 'suka') { const i = Y.suka.indexOf(k); if (i < 0) Y.suka.push(k); else Y.suka.splice(i, 1); ysimpan(); b.classList.toggle('on', i < 0); b.setAttribute('aria-pressed', i < 0); toast(i < 0 ? 'Disimpan dalam kegemaran' : 'Dibuang daripada kegemaran'); }
   else if (b.dataset.y === 'poster') posterDari(d);
-  else kongsiTeks([`*${d.t}*`, d.isi, d.ar, d.ru, d.ms, `(${d.src})`].filter(Boolean).join('\n\n'));
+  else if (b.dataset.y === 'dengar') { e.preventDefault(); dengar(d, b, k); }
+  else (b.dataset.y === 'salin' ? salinTeks : kongsiTeks)([`*${d.t}*`, d.isi, d.ar, d.ru, d.ms, `(${d.src})`].filter(Boolean).join('\n\n'));
 });
 
 /* ---------- menu ---------- */
@@ -26,7 +30,7 @@ const baris = (v, i, t, r) => `<button data-v="${v}">${ik(i)}<span><b>${t}</b><s
 function wiridKini() { const q = keadaan(now()), k = q && q.kini ? q.kini.k : ''; return k === 'fajr' ? 'subuh' : k === 'maghrib' ? 'maghrib' : 'ringkas'; }
 function lukisIbadah() {
   $('ibMenu').innerHTML = baris('baca:wirid', 'bead', 'Wirid selepas solat', 'Langkah demi langkah dengan pembilang') + baris('baca:zikir', 'sun', 'Zikir pagi, petang dan tidur', 'Serta selawat dan istighfar')
-    + baris('doa', 'hand', 'Koleksi doa', `${new Set(DOA.flatMap(d => d[1])).size} doa mengikut kategori`) + baris('harian', 'book', 'Hadis dan tazkirah', `${HADIS.filter(x => nampak(x.k)).length} hadis dan ${TAZKIRAH.filter(x => nampak(x.k)).length} tazkirah`) + (nampak('jenazah') ? baris('jenazah', 'janazah', 'Solat jenazah', 'Bacaan bertukar mengikut jenazah') : '') + baris('panduan', 'book', 'Panduan ibadah', 'Wuduk, solat, jamak, solat sunat dan lain-lain')
+    + baris('doa', 'hand', 'Koleksi doa', `${DOA.reduce((a, d) => a + d[2].length, 0)} tajuk dalam ${DOA.length} kategori`) + baris('harian', 'book', 'Hadis dan tazkirah', `${HADIS.filter(x => nampak(x.k)).length} hadis dan ${TAZKIRAH.filter(x => nampak(x.k)).length} tazkirah`) + (nampak('jenazah') ? baris('jenazah', 'janazah', 'Solat jenazah', 'Bacaan bertukar mengikut jenazah') : '') + baris('panduan', 'book', 'Panduan ibadah', 'Wuduk, solat, jamak, solat sunat dan lain-lain')
     + '<button data-go="tasbih">' + ik('bead') + '<span><b>Tasbih digital</b><small>Pembilang zikir bebas</small></span></button>' + baris('asma', 'star', 'Asmaul Husna', '99 nama Allah dan maksudnya');
   $('ibMenu').querySelector('[data-go]').onclick = () => pergi('tasbih');
   $('ibStatus').textContent = Object.keys(ISI).every(lulus) && SEMAKAN.lulus === 'semua' ? `Kandungan disemak oleh ${SEMAKAN.oleh || 'penyemak yang dilantik'}${SEMAKAN.tarikh ? `, ${SEMAKAN.tarikh}` : ''}.` : Object.keys(ISI).every(lulus) ? 'Kandungan telah disemak oleh penyemak yang dinamakan pada setiap bacaan.' : 'Kandungan bertanda “Perlu semakan” ialah draf. Rujuk ustaz atau ustazah sebelum beramal dengannya.';
@@ -38,8 +42,8 @@ function bukaIsi(v) { if (!$('p-isi').classList.contains('on')) { history.pushSt
 document.addEventListener('click', e => { const b = e.target.closest('[data-v^="doa"],[data-v^="baca:"],[data-v="jenazah"],[data-v^="jenazah:"],[data-v="panduan"],[data-v^="p:"],[data-v="asma"],[data-v^="harian"]'); if (b && b.closest('#ibMenu,#isi')) bukaIsi(b.dataset.v); });
 window.addEventListener('popstate', e => { if (!$('p-isi').classList.contains('on')) return; if (e.state && e.state.isi) lukisIsi(e.state.isi); else pergi('ibadah'); });
 $('iBack').onclick = () => history.back();
-$('iBesar').onclick = () => { Y.besar = Y.besar >= 1.45 ? 1 : +(Y.besar + .15).toFixed(2); ysimpan(); saiz(); };
-const saiz = () => $('isi').style.setProperty('--bs', Y.besar);
+$('iBesar').onclick = () => { const i = (SZ.findIndex(x => x[0] === Y.besar) + 1) % 3; Y.besar = SZ[i][0]; ysimpan(); saiz(); toast('Saiz tulisan: ' + SZ[i][1]); };
+const saiz = () => document.documentElement.style.setProperty('--bs', Y.besar);
 function lukisIsi(v) {
   V = v; const [a, b] = v.split(':'), o = $('isi'); saiz(); window.scrollTo(0, 0);
   const t = { doa: 'Koleksi doa', baca: b && /zikir|pagi|petang|tidur|selawat/.test(b) ? 'Zikir harian' : 'Wirid selepas solat', asma: 'Asmaul Husna', harian: 'Hadis dan tazkirah', panduan: 'Panduan ibadah', jenazah: 'Solat jenazah' };
@@ -57,10 +61,14 @@ function senaraiP(l, g) { let h = '', buka_ = false; for (const x of l) { if (ty
 /* ---------- doa ---------- */
 function lukisDoa(o, b) {
   if (b === undefined) {
-    o.innerHTML = `<input type="search" id="dCari" placeholder="Cari doa, cth. ilmu, hujan" aria-label="Cari doa"><div id="dH"></div><div id="dK" class="qlist"><button data-v="doa:suka"><i class="no">${ik('star')}</i><span><b>Kegemaran</b><small>${Y.suka.length} bacaan</small></span></button>${DOA.map((d, i) => `<button data-v="doa:${i}"><i class="no">${d[1].length}</i><span><b>${esc(d[0])}</b><small>${esc(d[1].slice(0, 2).map(k => ISI[k].t).join(', '))}</small></span></button>`).join('')}</div>`;
+    o.innerHTML = `<input type="search" id="dCari" placeholder="Cari doa, cth. ilmu, hujan" aria-label="Cari doa"><div id="dH"></div><div id="dK" class="qlist"><button data-v="doa:suka"><i class="no">${ik('star')}</i><span><b>Kegemaran</b><small>${Y.suka.length} bacaan</small></span></button>${DOA.map((d, i) => `<button data-v="doa:${i}"><i class="no">${d[2].length}</i><span><b>${esc(d[0])}</b><small>${esc(d[2].slice(0, 2).map(r => r[0]).join(', '))}</small></span></button>`).join('')}</div>`;
     const semua = [...new Set(DOA.flatMap(d => d[1]))].filter(nampak);
-    $('dCari').oninput = e => { const c = e.target.value.trim().toLowerCase(); $('dK').hidden = !!c; $('dH').innerHTML = !c ? '' : semua.filter(k => `${ISI[k].t} ${ISI[k].ms} ${ISI[k].ru} ${DOA.filter(d => d[1].includes(k)).map(d => d[0])}`.toLowerCase().includes(c)).map(k => kad(k)).join('') || '<p class="note">Tiada doa sepadan. Cuba perkataan lain.</p>'; };
+    $('dCari').oninput = e => { const c = e.target.value.trim().toLowerCase(); $('dK').hidden = !!c; $('dH').innerHTML = !c ? '' : semua.filter(k => `${ISI[k].t} ${ISI[k].ms} ${ISI[k].ru} ${DOA.filter(d => d[1].includes(k)).map(d => d[0] + d[2].filter(r => r[1] === k).map(r => r[0]))}`.toLowerCase().includes(c)).map(k => kad(k)).join('') || '<p class="note">Tiada doa sepadan. Cuba perkataan lain.</p>'; };
     return;
+  }
+  if (b !== 'suka') {
+    $('iTajuk').textContent = DOA[b][0]; let n = 0;
+    o.innerHTML = DOA[b][2].filter(r => r[1][0] === '@' || (ISI[r[1]] && nampak(r[1]))).map(r => r[1][0] === '@' ? `<button class="dr" data-v="${r[1].slice(1)}"><i class="no">${++n}</i><b>${esc(r[0])}</b><small>Buka</small></button>` : `<details class="dr"><summary><i class="no">${++n}</i><b>${esc(r[0])}</b>${r[2] ? '<small>Doa umum</small>' : ''}${butangMain(r[1])}</summary>${r[2] ? '<p class="nota">Tiada lafaz khusus daripada hadis bagi keadaan ini. Bacaan di bawah ialah doa umum yang sesuai diamalkan.</p>' : ''}${kad(r[1], 0, r[2])}</details>`).join('') || '<p class="note">Kandungan sedang disemak dan belum diterbitkan.</p>'; return;
   }
   const l = (b === 'suka' ? Y.suka.filter(k => cariK(k)) : DOA[b][1]).filter(nampak); $('iTajuk').textContent = b === 'suka' ? 'Kegemaran' : DOA[b][0];
   o.innerHTML = l.map(k => kad(k)).join('') || '<p class="note">Belum ada kegemaran. Tekan ikon bintang pada mana-mana doa atau zikir.</p>';
@@ -147,4 +155,4 @@ function lukisDoaHari() {
 }
 document.addEventListener('laman', e => { if (e.detail === 'ibadah') lukisIbadah(); if (e.detail === 'utama') { dh = ''; lukisDoaHari(); } });
 document.addEventListener('kandungan', () => { dh = ''; lukisDoaHari(); if ($('p-ibadah').classList.contains('on')) lukisIbadah(); });
-lukisDoaHari(); setInterval(lukisDoaHari, 60000);
+saiz(); lukisDoaHari(); setInterval(lukisDoaHari, 60000);
