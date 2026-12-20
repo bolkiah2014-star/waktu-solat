@@ -100,3 +100,53 @@ details .btn{width:100%;margin-bottom:14px}
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff;color:#000;padding:0}.nav,.noprint,.seg,.mnav button,#toast{display:none!important}.mnav{justify-content:flex-start}.pad{padding:0}#app{max-width:none}.tbl table{font-size:10pt}.tbl td{padding:3.5pt 0;border-color:#bbb}.tbl td small{display:inline;margin-left:6px}.tbl .hari td{background:none;color:#000;font-weight:400}h1{font-size:18pt}}
+
+/* ===== Fasa 2 ===== */
+@font-face{font-family:AQ;src:url(amiriquran.woff2) format("woff2");font-display:swap}
+.nav button{font-size:.78rem}
+.lanjut{display:block;width:100%;text-align:left;background:var(--em);color:var(--onem);border-radius:14px;padding:14px 16px;margin:14px 0}
+.lanjut small,.lanjut b{display:block}.lanjut b{font-size:1.15rem}
+#qCari{background:var(--card);margin-top:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:2px 16px 8px;scrollbar-width:none}
+.chips button{flex:none;background:var(--soft);border-radius:22px;padding:0 16px;font-weight:600}
+.qlist button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:60px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.qlist span{flex:1;min-width:0}.qlist b,.qlist small{display:block}.qlist small{color:var(--mute)}
+.no{flex:none;width:40px;height:40px;display:grid;place-items:center;font-size:.82rem;font-weight:600;font-style:normal;color:var(--em);font-variant-numeric:tabular-nums;background:no-repeat center/40px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='none' stroke='%23c79a3a' stroke-width='1.2'%3E%3Crect x='-13.5' y='-13.5' width='27' height='27'/%3E%3Crect x='-13.5' y='-13.5' width='27' height='27' transform='rotate(45)'/%3E%3C/g%3E%3C/svg%3E")}
+mark{background:#f0d48a;color:#17332d;border-radius:3px}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--em)}
+.card .btn{margin-top:10px}.card .two .btn{width:100%}
+input[type=number]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
+.qbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(6px + env(safe-area-inset-top)) 6px 6px}
+.qbar span{flex:1;min-width:0;line-height:1.25}.qbar b,.qbar small{display:block}.qbar small{color:var(--mute)}
+.qbar button{width:46px;height:46px;display:grid;place-items:center}
+.qpanel{padding:14px 16px 4px;background:var(--card);border-bottom:1px solid var(--line)}
+.tri{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:10px;font-weight:600}.tri label{display:flex;align-items:center;gap:8px;min-height:44px}.tri input{width:22px;height:22px;accent-color:var(--em)}
+#qAyat{padding:0 16px 24px}
+.bism,.ay .q{font-family:AQ,Amiri,serif;direction:rtl;font-size:var(--qz,30px);line-height:2.25}
+.bism{text-align:center;padding:14px 0 4px;color:var(--em)}
+.ay{border-bottom:1px solid var(--line);padding:12px 0 10px;scroll-margin-top:calc(70px + env(safe-area-inset-top))}
+.ay .q{text-align:right;margin-bottom:8px}.ay .r{color:var(--em);margin-bottom:6px}
+.ay .act{display:flex;align-items:center;gap:2px}.ay .act button{width:44px;display:grid;place-items:center;color:var(--mute)}.ay .act i{margin-right:auto}
+.ay .act .on{color:var(--gold)}.ay .act .on .i{fill:currentColor}
+.ay.main{background:var(--soft);margin:0 -16px;padding-left:16px;padding-right:16px}
+.pilih{color:var(--em);font-weight:600}
+.player{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;justify-content:center;background:var(--em);color:var(--onem);padding:4px 8px}
+.player button{min-width:44px;display:grid;place-items:center}.player .plinfo{flex:1;max-width:380px;display:block;text-align:left;padding:4px 10px;line-height:1.25;font-size:.92rem}.plinfo b,.plinfo small{display:block}
+body.adaPemain{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+body.adaPemain #toast{bottom:calc(140px + env(safe-area-inset-bottom))}
+
+.kompas{max-width:340px;margin:8px auto 0}.kompas svg{display:block;width:100%}
+.kring{fill:var(--card);stroke:var(--line);stroke-width:2}.kompas text{font:600 19px Fig,sans-serif;text-anchor:middle;fill:var(--mute)}.kompas .kn{fill:var(--em);font-size:24px}
+#kTik path{stroke:var(--mute);stroke-opacity:.6}.kptr{fill:var(--ink)}.kline{stroke:var(--gold);stroke-width:4;stroke-linecap:round}.khead{fill:var(--gold)}
+.kdisc{fill:var(--em)}.kbox{fill:#151515}.kband{stroke:#e3bd62;stroke-width:3}
+#kDial{transition:transform .12s linear}
+.tepat .kring{stroke:var(--em);stroke-width:7}.tepat .kptr{fill:var(--em)}
+.karah{text-align:center;font-weight:600;font-size:1.15rem;min-height:1.7em;margin:6px 0}.tepat+.karah{color:var(--em)}
+.kdl{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin:10px 0}.kdl dt{color:var(--mute);font-size:.9rem}.kdl dd{margin:0;font:500 1.6rem Kufi,Fig,sans-serif}
+
+.tz{text-align:center;min-height:150px;display:grid;align-content:center;gap:2px}.tz #tRu{font-weight:600}
+.tkira{display:block;position:relative;width:min(72vw,270px);aspect-ratio:1;margin:8px auto;border-radius:50%;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.tkira svg{position:absolute;inset:0;width:100%;height:100%}.tbg{fill:var(--card);stroke:var(--soft);stroke-width:13}.tfg{fill:none;stroke:var(--em);stroke-width:13;stroke-dasharray:0 100}
+.tkira:active .tbg{fill:var(--soft)}.tkira span{position:relative}.tkira b{display:block;font:500 4.6rem/1 Kufi,Fig,sans-serif;font-variant-numeric:tabular-nums}.tkira small{color:var(--mute)}
+#tSej .line{min-height:36px}
+.menu button{display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:76px;border-bottom:1px solid var(--line);padding:8px 4px}.menu b,.menu small{display:block}.menu small{color:var(--mute)}.menu .i{width:28px;height:28px;color:var(--em)}

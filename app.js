@@ -348,7 +348,7 @@ async function bunyiAzan() {
   catch (e) { if (A !== a || gantian) return; clearTimeout(diam.t); if (e.name === 'NotAllowedError') { gantian = true; perluKetuk(); } else ganti(); }
 }
 function bukaAzan(k, t, uji) {
-  diam(); A = { k, t, w: S.w[k], uji };
+  diam(); document.dispatchEvent(new Event('azan')); A = { k, t, w: S.w[k], uji };
   $('aKecil').textContent = uji ? 'Ujian azan' : 'Telah masuk waktu'; $('aNama').textContent = label(k, t); $('aMasa').textContent = uji ? zonKini().k : `${jam(t)}, ${zonKini().n}`;
   $('aStatus').textContent = ''; $('aDoa').hidden = true; $('aSenyap').hidden = false; $('aHenti').textContent = 'Henti'; $('azanSkrin').hidden = false; $('aHenti').focus();
   bunyiAzan();
@@ -460,8 +460,10 @@ for (const k of ['fmt', 'tema']) $(k).onclick = e => { if (e.target.dataset.v) {
 if (gelap.addEventListener) gelap.addEventListener('change', paparan);
 function pergi(p) {
   document.querySelectorAll('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
-  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.go === p));
+  const n = ['jadual', 'azan', 'zon'].includes(p) ? 'lagi' : p;
+  document.querySelectorAll('.nav button').forEach(b => { b.classList.toggle('on', b.dataset.go === n); if (b.dataset.go === n) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (p === 'jadual') { J = null; lukisJadual(); } if (p === 'zon') lukisZon(); window.scrollTo(0, 0);
+  document.dispatchEvent(new CustomEvent('laman', { detail: p }));
 }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => pergi(b.dataset.go));
 function toast(s, ms = 3200) { const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), ms); }
@@ -474,4 +476,9 @@ $('pasang').onclick = async () => { if (pasang) { pasang.prompt(); await pasang.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { detik(); skrin(); segar(); } });
 window.addEventListener('online', () => segar());
 paparan(); lukisAzan(); muatFail(); skrin(); detik(); setInterval(detik, 1000); segar();
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  /* Muat semula sekali apabila versi baharu dipasang, kecuali semasa azan atau bacaan. */
+  const lama = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (lama && !A && $('qa').paused) location.reload(); });
+  navigator.serviceWorker.register('sw.js').catch(() => { });
+}
