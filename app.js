@@ -54,7 +54,7 @@ SWK03|Sarawak|Pandan, Belaga, Suai, Tatau, Sebauh, Bintulu
 SWK04|Sarawak|Sibu, Mukah, Dalat, Song, Igan, Oya, Balingian, Kanowit, Kapit
 SWK05|Sarawak|Sarikei, Matu, Julau, Rajang, Daro, Bintangor, Belawai
 SWK06|Sarawak|Lubok Antu, Sri Aman, Roban, Debak, Kabong, Lingga, Engkelili, Betong, Spaoh, Pusa, Saratok
-SWK07|Sarawak|Maludam (Meludam), Serian, Simunjan, Samarahan, Sebuyau (Terbaru Zon 11)
+SWK07|Sarawak|Maludam (Meludam), Serian, Simunjan, Samarahan, Sebuyau
 SWK08|Sarawak|Kuching, Bau, Lundu, Sematan
 SWK09|Sarawak|Zon Khas (Kampung Patarikan)
 TRG01|Terengganu|Kuala Terengganu, Marang, Kuala Nerus
