@@ -24,10 +24,32 @@ function dengar(d, b, k) {
   el.onerror = () => { if (dA !== el) return; if (++s < sumber.length) { i = 0; main_(); } else { dA = null; suaraKomputer(d, b); } };
   main_();
 }
-function suaraKomputer(d, b) {
-  const v = suaraArab(); if (!v) { hentiDengar(); return toast(navigator.onLine === false ? 'Audio memerlukan internet' : 'Audio bacaan ini belum tersedia. Telefon ini juga tiada suara bahasa Arab.', 5000); }
-  const u = new SpeechSynthesisUtterance(String(d.ar).replace(/﴿[^﴾]*﴾/g, '، ')); u.voice = v; u.lang = v.lang; u.rate = .75; u.onend = u.onerror = () => { if (dB === b) hentiDengar(); }; speechSynthesis.speak(u); toast('Suara komputer sebagai panduan. Rujuk guru untuk sebutan yang tepat.', 4500);
+/* senarai suara dimuatkan secara tak segerak pada Chrome; tunggu sebentar sebelum membuat keputusan */
+function tungguSuara() { return new Promise(r => { try { if (speechSynthesis.getVoices().length) return r(); const t = setTimeout(r, 1500); speechSynthesis.addEventListener('voiceschanged', () => { clearTimeout(t); r(); }, { once: true }); } catch (e) { r(); } }); }
+const pelantar = () => /android/i.test(navigator.userAgent) ? 'a' : /iphone|ipad|ipod|macintosh/i.test(navigator.userAgent) && 'ontouchend' in document ? 'i' : 'k';
+async function suaraKomputer(d, b) {
+  if (!('speechSynthesis' in window)) { hentiDengar(); return panduanSuara(); }
+  await tungguSuara(); if (dB !== b) return;
+  const v = suaraArab(), u = new SpeechSynthesisUtterance(String(d.ar).replace(/﴿[^﴾]*﴾/g, '، ')); let mula = false;
+  if (v) u.voice = v; u.lang = v ? v.lang : 'ar-SA'; u.rate = .75;
+  u.onstart = () => { mula = true; toast('Suara komputer sebagai panduan. Rujuk guru untuk sebutan yang tepat.', 4500); };
+  u.onend = () => { if (dB === b) hentiDengar(); };
+  u.onerror = e => { if (dB === b) hentiDengar(); if (!mula && e.error !== 'interrupted' && e.error !== 'canceled') panduanSuara(); };
+  try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { hentiDengar(); return panduanSuara(); }
+  /* tiada suara Arab dan bacaan tidak bermula: telefon perlu memuat turun suara Arab */
+  setTimeout(() => { if (!mula && dB === b) { hentiDengar(); panduanSuara(); } }, v ? 6000 : 3500);
 }
+function panduanSuara() {
+  const p = pelantar(), L = {
+    a: ['Buka <b>Tetapan</b> telefon, kemudian cari <b>Output teks ke pertuturan</b> (Text-to-speech output).', 'Pilih enjin <b>Google</b> (Perkhidmatan Pertuturan Google), tekan ikon tetapan di sebelahnya.', 'Tekan <b>Pasang data suara</b> (Install voice data), pilih <b>Arab</b> (العربية), tekan ikon muat turun.', 'Tunggu sehingga selesai, kemudian tekan Cuba lagi.'],
+    i: ['Buka <b>Settings > Accessibility > Spoken Content > Voices</b>.', 'Pilih <b>Arabic</b>, kemudian muat turun suara <b>Maged</b> atau <b>Majed</b>.', 'Tunggu sehingga selesai, kemudian tekan Cuba lagi.'],
+    k: ['Windows: <b>Settings > Time & language > Speech > Add voices</b>, pilih <b>Arabic</b>.', 'Mac: <b>System Settings > Accessibility > Spoken Content > System voice > Manage voices</b>, pilih <b>Arabic</b>.', 'Tutup dan buka semula pelayar, kemudian tekan Cuba lagi.']
+  }[p];
+  $('svL').innerHTML = L.map(x => `<li>${x}</li>`).join(''); $('svPlay').hidden = p !== 'a'; $('sv').hidden = false; $('svX').focus();
+}
+$('svX').onclick = () => { $('sv').hidden = true; };
+$('sv').onclick = e => { if (e.target === $('sv')) $('sv').hidden = true; };
+$('svU').onclick = async () => { $('sv').hidden = true; await tungguSuara(); const v = suaraArab(); toast(v ? 'Suara bahasa Arab ditemui: ' + v.name + '. Tekan butang Dengar semula.' : 'Suara bahasa Arab belum ditemui. Mulakan semula telefon jika sudah dimuat turun.', 5000); };
 document.addEventListener('azan', hentiDengar); document.addEventListener('laman', hentiDengar);
 
 /* ========== CUACA ========== */
