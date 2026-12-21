@@ -11,7 +11,7 @@ async function kongsiTeks(x) {
 }
 async function salinTeks(x) { try { await navigator.clipboard.writeText(x); toast('Teks disalin'); } catch (e) { const t = document.createElement('textarea'); t.value = x; document.body.append(t); t.select(); try { document.execCommand('copy'); toast('Teks disalin'); } catch (z) { toast('Teks tidak dapat disalin'); } t.remove(); } }
 const teksB = d => `${d.isi ? `<p class="ms tz-isi">${esc(d.isi)}</p>` : ''}${d.ar ? `<p class="ar${d.q || d.isi ? ' aq' : ''}" lang="ar" dir="rtl">${esc(d.ar)}</p>` : ''}${d.ru ? `<p class="ru">${esc(d.ru)}</p>` : ''}<p class="ms">${esc(d.ms)}</p>${d.nota ? `<p class="nota">${esc(d.nota)}</p>` : ''}`;
-const butangMain = (k, t) => `<button class="main" data-y="dengar" data-k="${k}" aria-pressed="false" aria-label="Dengar bacaan">${ik('main')}${ik('henti')}${t || ''}</button>`;
+const butangMain = (k, t) => `<button class="bmain" data-y="dengar" data-k="${k}" aria-pressed="false" aria-label="Dengar bacaan">${ik('main')}${ik('henti')}${t || ''}</button>`;
 function kad(k, n, umum) {
   const d = cariK(k), u = n || d.n || 1, s = Y.suka.includes(k);
   return `<article class="kad" data-k="${k}"><header><h3>${esc(d.t)}</h3>${u > 1 ? `<b class="ul">${u} kali</b>` : ''}${d.ar ? butangMain(k, 'Dengar') : ''}</header>${teksB(d)}<footer><small>${esc(d.src)}</small>${umum ? '<span class="sah">Doa umum</span>' : ''}${lencana(k)}<span class="act"><button data-y="salin" aria-label="Salin teks">${ik('salin')}</button><button data-y="suka" class="${s ? 'on' : ''}" aria-pressed="${s}" aria-label="Kegemaran">${ik('star')}</button><button data-y="poster" aria-label="Jadikan poster">${ik('img')}</button><button data-y="kongsi" aria-label="Kongsi">${ik('share')}</button></span></footer></article>`;
