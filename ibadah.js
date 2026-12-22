@@ -30,7 +30,7 @@ const baris = (v, i, t, r) => `<button data-v="${v}">${ik(i)}<span><b>${t}</b><s
 function wiridKini() { const q = keadaan(now()), k = q && q.kini ? q.kini.k : ''; return k === 'fajr' ? 'subuh' : k === 'maghrib' ? 'maghrib' : 'ringkas'; }
 function lukisIbadah() {
   $('ibMenu').innerHTML = baris('baca:wirid', 'bead', 'Wirid selepas solat', 'Langkah demi langkah dengan pembilang') + baris('baca:zikir', 'sun', 'Zikir pagi, petang dan tidur', 'Serta selawat dan istighfar')
-    + baris('doa', 'hand', 'Koleksi doa', `${DOA.reduce((a, d) => a + d[2].length, 0)} tajuk dalam ${DOA.length} kategori`) + baris('harian', 'book', 'Hadis dan tazkirah', `${HADIS.filter(x => nampak(x.k)).length} hadis dan ${TAZKIRAH.filter(x => nampak(x.k)).length} tazkirah`) + (nampak('jenazah') ? baris('jenazah', 'janazah', 'Solat jenazah', 'Bacaan bertukar mengikut jenazah') : '') + baris('panduan', 'book', 'Panduan ibadah', 'Wuduk, solat, jamak, solat sunat dan lain-lain')
+    + baris('doa', 'hand', 'Koleksi doa', `${DOA.reduce((a, d) => a + d[2].length, 0)} tajuk dalam ${DOA.length} kategori`) + baris('harian', 'book', 'Hadis dan tazkirah', `${HADIS.filter(x => nampak(x.k)).length} hadis dan ${TAZKIRAH.filter(x => nampak(x.k)).length} tazkirah`) + baris('arbain', 'book', 'Hadis 40 Imam Nawawi', 'Hadis, maksud, huraian, pengajaran dan penghayatan') + (nampak('jenazah') ? baris('jenazah', 'janazah', 'Solat jenazah', 'Bacaan bertukar mengikut jenazah') : '') + baris('panduan', 'book', 'Panduan ibadah', 'Wuduk, solat, jamak, solat sunat dan lain-lain')
     + '<button data-go="tasbih">' + ik('bead') + '<span><b>Tasbih digital</b><small>Pembilang zikir bebas</small></span></button>' + baris('asma', 'star', 'Asmaul Husna', '99 nama Allah dan maksudnya');
   $('ibMenu').querySelector('[data-go]').onclick = () => pergi('tasbih');
   $('ibStatus').textContent = Object.keys(ISI).every(lulus) && SEMAKAN.lulus === 'semua' ? `Kandungan disemak oleh ${SEMAKAN.oleh || 'penyemak yang dilantik'}${SEMAKAN.tarikh ? `, ${SEMAKAN.tarikh}` : ''}.` : Object.keys(ISI).every(lulus) ? 'Kandungan telah disemak oleh penyemak yang dinamakan pada setiap bacaan.' : 'Kandungan bertanda “Perlu semakan” ialah draf. Rujuk ustaz atau ustazah sebelum beramal dengannya.';
@@ -39,18 +39,19 @@ function lukisIbadah() {
 /* ---------- laluan ---------- */
 let V = '';
 function bukaIsi(v) { if (!$('p-isi').classList.contains('on')) { history.pushState({ isi: v }, ''); pergi('isi'); } else if (v.split(':')[0] !== V.split(':')[0] || (v.includes(':') !== V.includes(':') && !v.startsWith('harian')) || /^(doa|p)/.test(v)) history.pushState({ isi: v }, ''); else history.replaceState({ isi: v }, ''); lukisIsi(v); }
-document.addEventListener('click', e => { const b = e.target.closest('[data-v^="doa"],[data-v^="baca:"],[data-v="jenazah"],[data-v^="jenazah:"],[data-v="panduan"],[data-v^="p:"],[data-v="asma"],[data-v^="harian"]'); if (b && b.closest('#ibMenu,#isi')) bukaIsi(b.dataset.v); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-v^="doa"],[data-v^="baca:"],[data-v="jenazah"],[data-v^="jenazah:"],[data-v="panduan"],[data-v^="p:"],[data-v="asma"],[data-v^="harian"],[data-v^="arbain"]'); if (b && b.closest('#ibMenu,#isi')) bukaIsi(b.dataset.v); });
 window.addEventListener('popstate', e => { if (!$('p-isi').classList.contains('on')) return; if (e.state && e.state.isi) lukisIsi(e.state.isi); else pergi('ibadah'); });
 $('iBack').onclick = () => history.back();
 $('iBesar').onclick = () => { const i = (SZ.findIndex(x => x[0] === Y.besar) + 1) % 3; Y.besar = SZ[i][0]; ysimpan(); saiz(); toast('Saiz tulisan: ' + SZ[i][1]); };
 const saiz = () => document.documentElement.style.setProperty('--bs', Y.besar);
 function lukisIsi(v) {
   V = v; const [a, b] = v.split(':'), o = $('isi'); saiz(); window.scrollTo(0, 0);
-  const t = { doa: 'Koleksi doa', baca: b && /zikir|pagi|petang|tidur|selawat/.test(b) ? 'Zikir harian' : 'Wirid selepas solat', asma: 'Asmaul Husna', harian: 'Hadis dan tazkirah', panduan: 'Panduan ibadah', jenazah: 'Solat jenazah' };
+  const t = { doa: 'Koleksi doa', baca: b && /zikir|pagi|petang|tidur|selawat/.test(b) ? 'Zikir harian' : 'Wirid selepas solat', asma: 'Asmaul Husna', harian: 'Hadis dan tazkirah', arbain: 'Hadis 40 Imam Nawawi', panduan: 'Panduan ibadah', jenazah: 'Solat jenazah' };
   $('iTajuk').textContent = t[a] || '';
   if (a === 'doa') lukisDoa(o, b);
   else if (a === 'baca') lukisBaca(o, b === 'wirid' ? wiridKini() : b === 'zikir' ? (my(now()).h < 12 ? 'pagi' : my(now()).h < 21 ? 'petang' : 'tidur') : b);
   else if (a === 'asma') lukisAsma(o);
+  else if (a === 'arbain') lukisArbain(o, b);
   else if (a === 'harian') { const m = b || 'hadis'; o.innerHTML = `<div class="seg"><button data-v="harian:hadis" class="${m === 'hadis' ? 'on' : ''}">Hadis</button><button data-v="harian:tazkirah" class="${m === 'hadis' ? '' : 'on'}">Tazkirah</button></div>` + (m === 'hadis' ? HADIS : TAZKIRAH).filter(x => nampak(x.k)).map(x => kad(x.k)).join(''); }
   else if (a === 'panduan') o.innerHTML = `<div class="menu">${PANDUAN.filter(p => nampak('p-' + p[0])).map(p => baris('p:' + p[0], 'book', p[1], p[2])).join('')}${baris('jenazah', 'janazah', 'Solat jenazah', 'Bacaan bertukar mengikut jenazah')}</div>`;
   else if (a === 'p') { const p = PANDUAN.find(x => x[0] === b); $('iTajuk').textContent = p[1]; o.innerHTML = `<p class="sub">${lencana('p-' + p[0])}</p>` + p[3].map(([h, l]) => `<h2>${esc(h)}</h2>` + senaraiP(l, /^(Cara|Rukun|Tiga belas)/.test(h) ? 'ol' : 'ul')).join('') + (b === 'urus' ? '<button class="btn wide" data-v="jenazah">Buka panduan solat jenazah</button>' : '') + `<p class="src">Rujukan: ${esc(p[4])}. Disusun mengikut Mazhab Syafi‘i.</p>`; }
