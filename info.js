@@ -136,3 +136,52 @@ async function kiraOnline() {
     const j = await ambilLama(BACKEND_URL + '?api=online&id=' + id, 20000); if (!(j.n > 0)) throw 0; $('onN').textContent = j.n; $('online').hidden = false; } catch (e) { $('online').hidden = true; } finally { onP = false; }
 }
 setTimeout(kiraOnline, 2500); setInterval(kiraOnline, 75000); document.addEventListener('visibilitychange', () => { if (!document.hidden) kiraOnline(); });
+
+/* ========== KEKAL AKTIF DI LATAR BELAKANG ==========
+   Bunyi hampir senyap dimainkan berulang selagi azan aktif. Pelayar Android tidak membekukan
+   halaman yang sedang memainkan audio, jadi pemasa azan terus berjalan apabila aplikasi disembunyikan. */
+const jaga = new Audio(); jaga.loop = true; jaga.setAttribute('playsinline', ''); let jagaOn = false;
+(() => { const n = 8000, b = new DataView(new ArrayBuffer(44 + n * 2)), w = (o, s) => [...s].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 16000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) b.setInt16(44 + i * 2, i % 2 ? 1 : -1, true); jaga.src = URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); })();
+function solatSeterusnya() { const t = now(); for (let d = 0; d < 2; d++) { const h = hariPada(t + d * 86400); if (!h) continue; for (const k of F5) if (h[k] > t && S.w[k].on) return [label(k, h[k]), h[k]]; } return null; }
+function metaJaga() {
+  if (!jagaOn || !('mediaSession' in navigator) || !window.MediaMetadata || !$('qa').paused) return; const s = solatSeterusnya();
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Waktu Solat aktif', artist: s ? `Azan seterusnya: ${s[0]} ${jam(s[1])}` : 'Menunggu waktu solat', album: S.zon, artwork: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }] }); } catch (e) { }
+}
+function mulaJaga() { if (!S.azan || jagaOn) return; const p = jaga.play(); if (p) p.then(() => { jagaOn = true; metaJaga(); }).catch(() => { }); }
+function hentiJaga() { jaga.pause(); jagaOn = false; }
+document.addEventListener('pointerup', mulaJaga);
+setInterval(() => { if (!S.azan && jagaOn) hentiJaga(); else if (jagaOn && jaga.paused && $('azanSkrin').hidden) jaga.play().catch(() => { }); metaJaga(); }, 30000);
+jaga.addEventListener('pause', () => { if (jagaOn && !document.hidden) setTimeout(() => { if (jagaOn && jaga.paused) jaga.play().catch(() => { jagaOn = false; }); }, 1500); });
+
+/* ========== BUTANG KEMBALI: sekali tetap aktif, dua kali tutup ========== */
+let akhirKembali = 0;
+if (!history.state || !(history.state.root || history.state.jaga)) history.replaceState({ root: 1 }, '');
+if (history.state.root) history.pushState({ jaga: 1 }, '');
+window.addEventListener('popstate', e => {
+  if (!e.state || !e.state.root) return;
+  if (!$('p-utama').classList.contains('on')) { pergi('utama'); history.pushState({ jaga: 1 }, ''); return; }
+  if (Date.now() - akhirKembali < 3000) { hentiJaga(); history.back(); return; }
+  akhirKembali = Date.now(); history.pushState({ jaga: 1 }, '');
+  toast(S.azan ? 'Aplikasi masih aktif. Azan akan berkumandang apabila masuk waktu. Tekan butang Utama telefon untuk menyembunyikannya, atau tekan Kembali sekali lagi untuk menutup sepenuhnya.' : 'Tekan Kembali sekali lagi untuk menutup aplikasi.', 3000);
+});
+
+/* ========== PERINGATAN SUARA 5 MINIT SEBELUM BERBUKA (bulan Ramadan sahaja) ========== */
+const BUKA_TEKS = 'Masa untuk berbuka puasa tinggal 5 minit lagi.';
+function semakBerbuka() {
+  if (!ls.get('ws:bk', true)) return; const t = now(), h = ramadanKini(); if (!h || !h.maghrib) return;
+  const x = h.maghrib - 300; if (t >= x && t - x < 120 && sekali('bk' + h.maghrib, t)) umumBerbuka(2);
+}
+async function umumBerbuka(kali) {
+  toast(BUKA_TEKS, 10000); if (document.hidden) beritahu(BUKA_TEKS, `Maghrib ${jam(ramadanKini() ? ramadanKini().maghrib : now() + 300)}`);
+  if (!('speechSynthesis' in window)) { nada(S.w.maghrib.vol, 2); return; }
+  await tungguSuara(); let v = null; try { const l = speechSynthesis.getVoices(); v = l.find(z => /^ms/i.test(z.lang)) || l.find(z => /^id/i.test(z.lang)); } catch (e) { }
+  let n = 0, mula = false; const sebut = () => { const u = new SpeechSynthesisUtterance(BUKA_TEKS); if (v) u.voice = v; u.lang = v ? v.lang : 'ms-MY'; u.rate = .9; u.volume = 1;
+    u.onstart = () => { mula = true; }; u.onend = () => { if (++n < kali) setTimeout(sebut, 1500); }; u.onerror = () => { if (!mula) nada(S.w.maghrib.vol, 2); }; speechSynthesis.speak(u); };
+  nada(S.w.maghrib.vol, 1); setTimeout(() => { try { speechSynthesis.cancel(); } catch (e) { } sebut(); }, 1200);
+  setTimeout(() => { if (!mula) nada(S.w.maghrib.vol, 2); }, 7000);
+}
+setInterval(semakBerbuka, 5000); document.addEventListener('visibilitychange', semakBerbuka);
+$('bkOn').checked = ls.get('ws:bk', true); $('bkOn').onchange = () => ls.set('ws:bk', $('bkOn').checked);
+$('bkUji').onclick = () => { buka(); umumBerbuka(1); };

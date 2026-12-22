@@ -191,7 +191,7 @@ $('sdI').onchange = async e => {
 /* ========== LAMAN UTAMA DAN LALUAN ========== */
 function lukisU5() {
   const h = hariPada(now()), r = ramadanKini(), d = JJ.s[tkh(now())] || {}, n = F5.filter(k => d[k]).length, el = h ? F5.filter(k => h[k] <= now()).length : 0;
-  $('u5').innerHTML = (r ? `<button class="lanjut ram" id="uRam" data-l="ramadan"><small></small><b></b></button>` : '') + `<button class="u5j" data-l="jejak"><span><b>Solat hari ini</b><small>${n ? `${n} daripada 5 dicatat` : el ? 'Belum dicatat. Tekan untuk menandakan' : 'Penjejak solat'}</small></span><span class="titik" aria-hidden="true">${F5.map(k => `<i class="${d[k] ? 'on' : ''}"></i>`).join('')}</span></button>` + infoUtama(); detikRamadan();
+  $('u5').innerHTML = (r ? `<button class="lanjut ram" id="uRam" data-l="ramadan"><small></small><b></b></button>` : '') + `<button class="u5j" data-l="jejak"><span><b>Solat hari ini</b><small>${n ? `${n} daripada 5 dicatat` : el ? 'Belum dicatat. Tekan untuk menandakan' : 'Penjejak solat'}</small></span><span class="titik" aria-hidden="true">${F5.map(k => `<i class="${d[k] ? 'on' : ''}"></i>`).join('')}</span></button>` + (typeof infoUtama === 'function' ? infoUtama() : ''); detikRamadan();
 }
 $('u5').onclick = e => { const b = e.target.closest('[data-l]'); if (b) pergi(b.dataset.l); };
 let u5T = '';
