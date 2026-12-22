@@ -26,3 +26,52 @@ $('isi').addEventListener('click', e => {
   const b = e.target.closest('[data-ay]'); if (!b) return; const x = ARBAIN.find(y => y.n === +b.closest('.ar40').dataset.n);
   if (b.dataset.ay === 'dengar') dengar({ ar: x.ar.replace(/\[[^\]]*\]/g, ' ') }, b, 'arbain'); else (b.dataset.ay === 'salin' ? salinTeks : kongsiTeks)(teksArbain(x));
 });
+
+/* ========== LAGU ASMAUL HUSNA ==========
+   Sumber: 1. lagu yang disimpan dalam telefon (IndexedDB), 2. URL MP3 daripada panel admin (Asmaul_Husna_Audio).
+   Tanpa lagu, butang main membacakan 99 nama dengan suara Arab telefon. */
+const ldb = (mode, f) => new Promise((ok, no) => { const r = indexedDB.open('waktu-solat-lagu', 1); r.onupgradeneeded = () => r.result.createObjectStore('lagu', { keyPath: 'id' }); r.onerror = () => no(r.error); r.onsuccess = () => { const d = r.result, t = d.transaction('lagu', mode), s = t.objectStore('lagu'), q = f(s); t.oncomplete = () => { d.close(); ok(q && q.result); }; t.onerror = () => { d.close(); no(t.error); }; }; });
+const laguA = new Audio(); laguA.preload = 'none'; let laguS = null, laguU = null;
+const urlLagu = () => { const u = String(AW.tetap.Asmaul_Husna_Audio || '').trim(); return /^https:\/\/\S+$/.test(u) ? u : ''; };
+const namaLagu = () => AW.tetap.Asmaul_Husna_Tajuk || 'Lagu Asmaul Husna';
+async function muatLagu() { try { laguS = await ldb('readonly', s => s.get('asma')) || null; } catch (e) { laguS = null; } }
+function lukisLagu() {
+  const o = $('asmaP'); if (!o) return; const main_ = !laguA.paused, u = urlLagu();
+  const sumber = laguS ? `Tersimpan di telefon: ${esc(laguS.n)}` : u ? `${esc(namaLagu())}, dalam talian` : 'Lagu belum ditetapkan. Butang main akan membacakan 99 nama dengan suara telefon.';
+  o.innerHTML = `<button class="btn wide lmain${main_ ? ' on' : ''}" id="lgMain" aria-pressed="${main_}">${ik(main_ ? 'henti' : 'main')}${main_ ? 'Henti' : laguS || u ? 'Main lagu Asmaul Husna' : 'Dengar 99 nama'}</button>
+  <p class="sub" id="lgSt">${sumber}</p><div class="two">${u && !laguS ? '<button class="btn ghost" id="lgSimpan">Simpan ke telefon</button>' : ''}${laguS || u ? '<button class="btn ghost" id="lgTurun">Muat turun MP3</button>' : ''}</div>
+  <div class="two"><label class="btn ghost" style="cursor:pointer">Pilih lagu dari telefon<input type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,.mp3,.m4a" id="lgFail" hidden></label>${laguS ? '<button class="btn ghost" id="lgPadam">Padam lagu tersimpan</button>' : ''}</div>`;
+  $('lgMain').onclick = mainLagu; $('lgFail').onchange = pilihLagu; if ($('lgSimpan')) $('lgSimpan').onclick = simpanLagu; if ($('lgTurun')) $('lgTurun').onclick = turunLagu;
+  if ($('lgPadam')) $('lgPadam').onclick = async () => { if (!confirm('Padam lagu yang disimpan di telefon?')) return; hentiLagu(); await ldb('readwrite', s => s.delete('asma')); laguS = null; lukisLagu(); toast('Lagu dipadam'); };
+}
+function hentiLagu() { laguA.pause(); if (laguU) { URL.revokeObjectURL(laguU); laguU = null; } lukisLagu(); }
+async function mainLagu() {
+  if (!laguA.paused) return hentiLagu(); const u = urlLagu();
+  if (!laguS && !u) { const b = $('lgMain'); return dengar({ ar: ASMA.map(a => a[0]).join('، ') }, b, 'asma'); }
+  hentiDengar(); if (!$('qa').paused) $('qa').pause();
+  if (laguS) { laguU = URL.createObjectURL(laguS.b); laguA.src = laguU; } else laguA.src = u;
+  try { await laguA.play(); } catch (e) { return toast(laguS ? 'Lagu tidak dapat dimainkan' : 'Lagu memerlukan internet. Simpan ke telefon untuk dengar tanpa internet.', 5000); }
+  if ('mediaSession' in navigator && window.MediaMetadata) try { navigator.mediaSession.metadata = new MediaMetadata({ title: laguS ? laguS.n : namaLagu(), artist: 'Asmaul Husna', album: 'Waktu Solat', artwork: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }] }); } catch (e) { }
+  lukisLagu();
+}
+laguA.onended = laguA.onpause = () => lukisLagu(); laguA.onerror = () => { if (laguA.src) { toast('Lagu tidak dapat dimuatkan. Semak internet.'); hentiLagu(); } };
+document.addEventListener('azan', () => laguA.pause()); document.addEventListener('laman', () => { if (!laguA.paused && !$('p-isi').classList.contains('on')) laguA.pause(); });
+async function simpanBlob(b, n) { if (b.size > 60e6) throw new Error('besar'); await ldb('readwrite', s => s.put({ id: 'asma', n, b, t: now() })); laguS = { id: 'asma', n, b }; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { } }
+async function simpanLagu() {
+  const b = $('lgSimpan'); b.disabled = true; b.textContent = 'Memuat turun…';
+  try { const r = await fetch(urlLagu()); if (!r.ok) throw 0; const f = await r.blob(); if (!/^audio\//.test(f.type) && f.size < 50000) throw 0; await simpanBlob(f, namaLagu()); toast('Lagu disimpan. Boleh didengar tanpa internet.'); }
+  catch (e) { toast('Lagu tidak dapat disimpan secara automatik. Tekan Muat turun MP3, kemudian pilih fail itu dengan butang Pilih lagu dari telefon.', 7000); }
+  lukisLagu();
+}
+async function turunLagu() {
+  const fail = (laguS ? laguS.n : namaLagu()).replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.mp3';
+  let b = laguS && laguS.b; if (!b) try { const r = await fetch(urlLagu()); if (r.ok) b = await r.blob(); } catch (e) { }
+  if (!b) { window.open(urlLagu(), '_blank', 'noopener'); return toast('Fail dibuka dalam pelayar. Tekan menu ⋮ dan pilih Muat turun.', 6000); }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fail; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); toast('Fail MP3 disimpan dalam folder Muat Turun telefon');
+}
+async function pilihLagu(e) {
+  const f = e.target.files[0]; if (!f) return; if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|ogg|wav)$/i.test(f.name)) return toast('Pilih fail audio, contohnya MP3');
+  try { hentiLagu(); await simpanBlob(f, f.name.replace(/\.[^.]+$/, '')); toast('Lagu disimpan dalam aplikasi'); } catch (z) { toast(z && z.message === 'besar' ? 'Fail terlalu besar (had 60 MB)' : 'Lagu tidak dapat disimpan'); }
+  lukisLagu();
+}
+muatLagu();

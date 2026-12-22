@@ -98,9 +98,9 @@ function lukisBaca(o, m) {
 
 /* ---------- Asmaul Husna ---------- */
 function lukisAsma(o) {
-  o.innerHTML = `<p class="sub">${lencana('asma')}</p><input type="search" id="aCari" placeholder="Cari nama atau maksud" aria-label="Cari nama atau maksud"><ol class="asma" id="aL"></ol><p class="src">Surah Al-A‘raf, 7:180. Senarai mengikut susunan yang masyhur berdasarkan riwayat at-Tirmizi no. 3507.</p>`;
+  o.innerHTML = `<p class="sub">${lencana('asma')}</p><div id="asmaP" class="card asmaP"></div><input type="search" id="aCari" placeholder="Cari nama atau maksud" aria-label="Cari nama atau maksud"><ol class="asma" id="aL"></ol><p class="src">Surah Al-A‘raf, 7:180. Senarai mengikut susunan yang masyhur berdasarkan riwayat at-Tirmizi no. 3507.</p>`;
   const f = () => { const c = cariTeks($('aCari').value); $('aL').innerHTML = ASMA.map((a, i) => cariTeks(a[1] + a[2]).includes(c) ? `<li><i class="no">${i + 1}</i><b class="ar" lang="ar" dir="rtl">${a[0]}</b><span><b>${esc(a[1])}</b><small>${esc(a[2])}</small></span></li>` : '').join('') || '<li>Tiada nama sepadan.</li>'; };
-  $('aCari').oninput = f; f();
+  $('aCari').oninput = f; f(); if (typeof lukisLagu === 'function') muatLagu().then(lukisLagu);
 }
 
 /* ---------- solat jenazah ---------- */
