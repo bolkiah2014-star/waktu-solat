@@ -230,3 +230,4 @@ document.addEventListener('lokasi', () => { if ($('p-kiblat') && $('p-kiblat').c
 document.addEventListener('laman', e => { if (e.detail === 'zon') tulisLok(); });
 document.addEventListener('visibilitychange', () => { const l = ls.get('ws:lok', null); if (!document.hidden && (!l || now() - l.t > 900)) kemasLok(); });
 setInterval(() => kemasLok(), 1800000); setTimeout(() => { tulisLok(); kemasLok(); }, 800);
+document.addEventListener('lokasi', async () => { await ambilCuaca(); lukisU5(); if ($('p-cuaca').classList.contains('on')) lukisCuaca(); });

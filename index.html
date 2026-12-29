@@ -198,11 +198,25 @@
   <div id="gH"></div>
   <div id="gM">
   <h2>Harian</h2><div class="menu"><button data-go="jejak"><svg class="i"><use href="#i-check"/></svg><span><b>Penjejak solat dan puasa</b><small>Catatan harian, qada dan puasa ganti</small></span></button><button data-go="ramadan"><svg class="i"><use href="#i-moon"/></svg><span><b>Ramadan</b><small>Imsak, kira detik berbuka dan niat</small></span></button><button data-go="hijri"><svg class="i"><use href="#i-cal"/></svg><span><b>Kalendar Islam</b><small>Hari kebesaran Islam</small></span></button><button data-go="zakat"><svg class="i"><use href="#i-coin"/></svg><span><b>Kalkulator zakat</b><small>Simpanan, pendapatan, emas dan fitrah</small></span></button></div>
-  <h2>Info</h2><div class="menu"><button data-go="masjid"><svg class="i"><use href="#i-janazah"/></svg><span><b>Jejak Masjid</b><small>Arah ke Masjid Baharu Maludam dan masjid berdekatan</small></span></button><button data-go="khutbah"><svg class="i"><use href="#i-book"/></svg><span><b>Khutbah Jumaat</b><small>Teks mingguan Majlis Islam Sarawak</small></span></button><button data-go="cuaca"><svg class="i"><use href="#i-awan"/></svg><span><b>Cuaca</b><small>Hari ini dan 7 hari akan datang</small></span></button><button data-pd="p:infozakat"><svg class="i"><use href="#i-coin"/></svg><span><b>Info zakat</b><small>Syarat, jenis dan penerima</small></span></button><button data-pd="p:inforamadan"><svg class="i"><use href="#i-moon"/></svg><span><b>Info Ramadan</b><small>Rukun puasa dan perkara yang membatalkannya</small></span></button><button data-pd="p:umrah"><svg class="i"><use href="#i-kaabah"/></svg><span><b>Panduan umrah</b><small>Rukun, wajib dan langkah</small></span></button><button data-pd="p:haji"><svg class="i"><use href="#i-kaabah"/></svg><span><b>Panduan haji</b><small>Rukun, wajib dan perjalanan ibadah</small></span></button></div>
+  <h2>Info</h2><div class="menu"><button data-go="umum"><svg class="i"><use href="#i-loceng"/></svg><span><b>Pengumuman</b><small>Paparan pada masa yang ditetapkan</small></span></button><button data-go="masjid"><svg class="i"><use href="#i-janazah"/></svg><span><b>Jejak Masjid</b><small>Arah ke Masjid Baharu Maludam dan masjid berdekatan</small></span></button><button data-go="khutbah"><svg class="i"><use href="#i-book"/></svg><span><b>Khutbah Jumaat</b><small>Teks mingguan Majlis Islam Sarawak</small></span></button><button data-go="cuaca"><svg class="i"><use href="#i-awan"/></svg><span><b>Cuaca</b><small>Hari ini dan 7 hari akan datang</small></span></button><button data-pd="p:infozakat"><svg class="i"><use href="#i-coin"/></svg><span><b>Info zakat</b><small>Syarat, jenis dan penerima</small></span></button><button data-pd="p:inforamadan"><svg class="i"><use href="#i-moon"/></svg><span><b>Info Ramadan</b><small>Rukun puasa dan perkara yang membatalkannya</small></span></button><button data-pd="p:umrah"><svg class="i"><use href="#i-kaabah"/></svg><span><b>Panduan umrah</b><small>Rukun, wajib dan langkah</small></span></button><button data-pd="p:haji"><svg class="i"><use href="#i-kaabah"/></svg><span><b>Panduan haji</b><small>Rukun, wajib dan perjalanan ibadah</small></span></button></div>
   <h2>Belajar</h2><div class="menu"><button data-go="kuiz"><svg class="i"><use href="#i-quiz"/></svg><span><b>Kuiz Islam</b><small>Kanak-kanak dan umum</small></span></button><button data-go="kanak"><svg class="i"><use href="#i-star"/></svg><span><b>Sudut kanak-kanak</b><small>Huruf Jawi dan hafazan surah pendek</small></span></button></div>
   <h2>Alat</h2><div class="menu"><button data-go="poster"><svg class="i"><use href="#i-img"/></svg><span><b>Penjana poster</b><small>Waktu solat, doa, hadis dan ucapan</small></span></button><button data-go="tvset"><svg class="i"><use href="#i-tv"/></svg><span><b>Paparan surau dan TV</b><small>Jam besar, iqamah dan slaid</small></span></button></div>
   <h2>Tetapan</h2><div class="menu"><button data-go="jadual"><svg class="i"><use href="#i-cal"/></svg><span><b>Jadual waktu solat</b><small>7 hari, sebulan, cetak dan kalendar telefon</small></span></button><button data-go="azan"><svg class="i"><use href="#i-bell"/></svg><span><b>Azan dan peringatan</b><small>Pilihan azan bagi setiap waktu</small></span></button><button data-go="zon"><svg class="i"><use href="#i-pin"/></svg><span><b>Zon dan tetapan</b><small>Lokasi, format masa dan tema</small></span></button></div>
   <div class="card"><b>Sandaran data</b><p>Simpan tetapan, penanda, penjejak dan kemajuan khatam ke dalam satu fail. Azan yang dimuat naik tidak termasuk.</p><div class="two"><button class="btn" id="sdE">Simpan sandaran</button><label class="btn ghost file">Pulihkan<input type="file" id="sdI" accept=".json,application/json"></label></div></div>
+  </div>
+</section>
+
+<section id="p-umum" class="page pad">
+  <h1>Pengumuman</h1>
+  <p class="sub">Pengumuman muncul di tengah skrin pada tarikh dan masa yang ditetapkan. Tekan OK untuk menutupnya.</p>
+  <div id="umL"></div>
+  <h2>Tambah pengumuman saya</h2>
+  <div class="card umB">
+    <label>Tajuk<input id="umTajuk" maxlength="120" placeholder="Contoh: Mesyuarat PIBG"></label>
+    <label>Mesej (pilihan)<textarea id="umIsi" rows="3" maxlength="1000"></textarea></label>
+    <div class="two"><label>Tarikh<input type="date" id="umTarikh"></label><label>Masa<input type="time" id="umJam"></label></div>
+    <button class="btn wide" id="umSimpan">Simpan pengumuman</button>
+    <p class="src">Pengumuman ini hanya dalam telefon anda. Pengumuman untuk semua pengguna dibuat oleh pentadbir di panel admin.</p>
   </div>
 </section>
 
@@ -277,6 +291,12 @@
   <div class="tri" id="tvJ"></div>
   <p class="src">Aktifkan azan di halaman Azan jika mahu azan berkumandang. Pada hari Jumaat, skrin khutbah dan solat dipaparkan selama 45 minit.</p>
 </section>
+<div id="ann" class="sv ann" role="alertdialog" aria-modal="true" aria-labelledby="annT" aria-describedby="annI" hidden><div class="svk">
+  <p class="annH"><svg class="i"><use href="#i-loceng"/></svg><span id="annK">Pengumuman</span></p>
+  <h2 id="annT"></h2><p id="annI"></p>
+  <a id="annP" class="btn ghost wide" target="_blank" rel="noopener" hidden>Buka pautan</a>
+  <button class="btn wide" id="annOk">OK</button>
+</div></div>
 <div id="sv" class="sv" role="dialog" aria-modal="true" aria-labelledby="svT" hidden><div class="svk">
   <h2 id="svT">Muat turun suara bahasa Arab</h2>
   <p>Bacaan ini belum ada rakaman. Aplikasi boleh membacanya dengan suara komputer, tetapi telefon ini belum mempunyai suara bahasa Arab. Aplikasi web tidak dibenarkan memasang suara sendiri, jadi ikut langkah ini sekali sahaja:</p>
@@ -346,6 +366,7 @@
 <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/></symbol>
 <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .8-1 1.7M12 17h.01"/></symbol>
 <symbol id="i-tv" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></symbol>
+<symbol id="i-loceng" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></symbol>
 <symbol id="i-main" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
 <symbol id="i-henti" viewBox="0 0 24 24"><path d="M7 7h10v10H7z" fill="currentColor"/></symbol>
 <symbol id="i-suara" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>

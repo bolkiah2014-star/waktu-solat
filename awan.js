@@ -60,11 +60,38 @@ async function segarAwan() {
     guna(d); ls.set('ws:awan', d); document.dispatchEvent(new Event('kandungan'));
   } catch (e) { /* kekal dengan kandungan tersimpan */ }
 }
-/* ---------- pengumuman ---------- */
+/* ---------- pengumuman: paparan pada masa yang ditetapkan, tutup dengan OK ---------- */
+const umumKu = () => ls.get('ws:umumku', []);
+const kiniKunci = () => { const t = now(), a = my(t); return `${tkh(t)} ${p2(a.h)}:${p2(a.i)}`; };
+const mulaU = a => `${a.mula || '0000-00-00'} ${/^\d\d:\d\d$/.test(a.jam || '') ? a.jam : '00:00'}`;
+const semuaUmum = () => AW.ann.map(a => Object.assign({ asal: 'admin' }, a)).concat(umumKu().map(a => Object.assign({ asal: 'saya' }, a)));
+const aktifU = a => !a.tamat || a.tamat >= tkh(now());
+let umumBuka = null;
 function lukisUmum() {
-  const h = tkh(now()), tutup = ls.get('ws:umum', []), l = AW.ann.filter(a => (!a.mula || a.mula <= h) && (!a.tamat || a.tamat >= h) && !tutup.includes(a.id));
-  $('umum').innerHTML = l.map(a => `<div class="umum"><div><b>${esc(a.tajuk)}</b><p>${esc(a.isi)}</p>${/^https:/.test(a.pautan || '') ? `<a href="${esc(a.pautan)}" target="_blank" rel="noopener">Buka pautan</a>` : ''}</div><button data-u="${esc(a.id)}" aria-label="Tutup pengumuman">${ik('x')}</button></div>`).join('');
+  if (umumBuka || !$('ann')) return; const k = kiniKunci(), tutup = ls.get('ws:umum', []);
+  const l = semuaUmum().filter(a => aktifU(a) && mulaU(a) <= k && !tutup.includes(a.id)).sort((a, b) => mulaU(a) < mulaU(b) ? -1 : 1);
+  if (lukisSenaraiU) lukisSenaraiU(); if (!l.length) return; const a = l[0];
+  if (document.hidden) { const s = ls.get('ws:umumN', []); if (!s.includes(a.id) && typeof beritahu === 'function') { beritahu(a.tajuk, a.isi || 'Pengumuman baharu'); ls.set('ws:umumN', s.concat(a.id).slice(-80)); } return; }
+  umumBuka = a.id; $('annT').textContent = a.tajuk; $('annI').textContent = a.isi || ''; $('annK').textContent = (a.asal === 'saya' ? 'Peringatan saya' : AW.tetap.Nama_Organisasi || 'Pengumuman') + (a.mula ? ` · ${tarikh(Date.UTC(...a.mula.split('-').map((x, i) => i === 1 ? x - 1 : +x)) / 1000 - 28800)}${a.jam ? ', ' + a.jam : ''}` : '');
+  $('annP').hidden = !/^https:/.test(a.pautan || ''); $('annP').href = /^https:/.test(a.pautan || '') ? a.pautan : '#'; $('ann').hidden = false; $('annOk').focus();
+  if (typeof nada === 'function' && A) nada(.5, 1);
 }
-$('umum').onclick = e => { const b = e.target.closest('[data-u]'); if (b) { ls.set('ws:umum', ls.get('ws:umum', []).concat(b.dataset.u).slice(-50)); lukisUmum(); } };
+$('annOk').onclick = () => { ls.set('ws:umum', ls.get('ws:umum', []).concat(umumBuka).slice(-200)); $('ann').hidden = true; umumBuka = null; setTimeout(lukisUmum, 400); };
+/* senarai di halaman Pengumuman */
+function lukisSenaraiU() {
+  if (!$('umL') || !$('p-umum').classList.contains('on')) return; const k = kiniKunci(), tutup = ls.get('ws:umum', []);
+  const l = semuaUmum().filter(aktifU).sort((a, b) => mulaU(a) < mulaU(b) ? 1 : -1);
+  $('umL').innerHTML = l.map(a => `<div class="card umk"><small>${a.asal === 'saya' ? 'Peringatan saya' : 'Daripada pentadbir'} · ${a.mula ? esc(a.mula.split('-').reverse().join('/')) : 'Serta-merta'}${a.jam ? ', ' + esc(a.jam) : ''} · ${mulaU(a) > k ? 'Akan dipaparkan' : tutup.includes(a.id) ? 'Telah dibaca' : 'Baharu'}</small><b>${esc(a.tajuk)}</b>${a.isi ? `<p>${esc(a.isi)}</p>` : ''}${/^https:/.test(a.pautan || '') ? `<a href="${esc(a.pautan)}" target="_blank" rel="noopener">Buka pautan</a>` : ''}${a.asal === 'saya' ? `<button class="pilih" data-pu="${esc(a.id)}">Padam</button>` : ''}</div>`).join('') || '<p class="note">Tiada pengumuman buat masa ini.</p>';
+}
+$('umSimpan').onclick = () => {
+  const t = $('umTajuk').value.trim(), d = $('umTarikh').value, j = $('umJam').value; if (!t) return toast('Isi tajuk pengumuman'); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !/^\d\d:\d\d$/.test(j)) return toast('Pilih tarikh dan masa');
+  if (`${d} ${j}` <= kiniKunci() && !confirm('Masa itu sudah berlalu. Paparkan sekarang?')) return;
+  ls.set('ws:umumku', umumKu().concat({ id: 'p' + Date.now().toString(36), tajuk: t.slice(0, 120), isi: $('umIsi').value.trim().slice(0, 1000), mula: d, jam: j }).slice(-100));
+  $('umTajuk').value = $('umIsi').value = ''; toast(`Pengumuman akan dipaparkan pada ${d.split('-').reverse().join('/')}, ${j}`); lukisSenaraiU(); lukisUmum();
+};
+$('umL').onclick = e => { const b = e.target.closest('[data-pu]'); if (b && confirm('Padam pengumuman ini?')) { ls.set('ws:umumku', umumKu().filter(x => x.id !== b.dataset.pu)); lukisSenaraiU(); } };
+document.addEventListener('laman', e => { if (e.detail === 'umum') { const a = my(now() + 3600); if (!$('umTarikh').value) { $('umTarikh').value = tkh(now() + 3600); $('umJam').value = `${p2(a.h)}:00`; } lukisSenaraiU(); } });
+setInterval(lukisUmum, 15000);
 document.addEventListener('kandungan', () => { lukisUmum(); lukisAzan(); });
 lukisUmum(); segarAwan(); document.addEventListener('visibilitychange', () => { if (!document.hidden) { lukisUmum(); if (Date.now() - (segarAwan.t || 0) > 600000) { segarAwan.t = Date.now(); segarAwan(); } } });
+setInterval(() => { if (!document.hidden) { segarAwan.t = Date.now(); segarAwan(); } }, 600000);
