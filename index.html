@@ -83,7 +83,10 @@
 
 <section id="p-zon" class="page pad">
   <h1>Zon dan tetapan</h1>
-  <button class="btn wide" id="gps"><svg class="i"><use href="#i-pin"/></svg>Kesan lokasi saya</button>
+  <label class="line" style="cursor:pointer"><span><b>Ikut lokasi GPS semasa</b><small id="lokSt"></small></span><input type="checkbox" id="lokAuto" class="sw"></label>
+  <p class="row2"><button class="btn" id="lokSegar"><svg class="i"><use href="#i-pin"/></svg>Kemas kini lokasi sekarang</button></p>
+  <h2>Pilih zon sendiri</h2>
+  <button class="btn wide ghost" id="gps"><svg class="i"><use href="#i-pin"/></svg>Cadangkan zon daripada lokasi saya</button>
   <div id="gpsOut"></div>
   <input type="search" id="cari" placeholder="Cari daerah, cth. Betong" aria-label="Cari daerah">
   <div id="zonList"></div>

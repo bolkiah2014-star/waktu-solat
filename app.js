@@ -211,7 +211,7 @@ function langit(q, t) {
 function lukisHari(q, t) {
   const z = zonKini();
   $('zNama').textContent = z.d.split(',')[0].replace(/ \(Meludam\)/, '');
-  $('zKod').textContent = `${z.k}, ${z.n}`;
+  $('zKod').textContent = `${z.k}, ${z.n}${typeof labelGps === 'function' ? labelGps() : ''}`;
   $('tMasihi').textContent = tarikh(t);
   $('tHijri').textContent = q ? hijri(q.h.hijri) : '';
   $('kongsi').hidden = !q;

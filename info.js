@@ -185,3 +185,48 @@ async function umumBerbuka(kali) {
 setInterval(semakBerbuka, 5000); document.addEventListener('visibilitychange', semakBerbuka);
 $('bkOn').checked = ls.get('ws:bk', true); $('bkOn').onchange = () => ls.set('ws:bk', $('bkOn').checked);
 $('bkUji').onclick = () => { buka(); umumBerbuka(1); };
+
+/* ========== LOKASI SEMASA MENGIKUT GPS ==========
+   Zon waktu solat, kiblat, cuaca dan masjid berdekatan mengikut GPS telefon atau komputer.
+   Pilih zon sendiri menghentikan mod automatik. */
+const AUTO = () => ls.get('ws:autolok', true);
+let lokP = false;
+const zonTerdekat = (la, lo) => Object.keys(KOOR).filter(k => ZON.some(z => z.k === k)).sort((a, b) => jarakKm(la, lo, ...KOOR[a]) - jarakKm(la, lo, ...KOOR[b]))[0];
+async function zonDariGps(la, lo) {
+  let k = null, d = '';
+  try { const r = await ambilLama(`${API}/zones/${la.toFixed(3)}/${lo.toFixed(3)}`, 10000); if (ZON.some(z => z.k === r.zone)) { k = r.zone; d = r.district || ''; } } catch (e) { }
+  if (!k) { k = zonTerdekat(la, lo); d = ''; }
+  /* Sempadan GPS meletakkan Maludam dalam SWK06, tetapi senarai JAKIM meletakkannya dalam SWK07. */
+  if (k === 'SWK06' && jarakKm(la, lo, 1.65, 111.03) < 22) k = 'SWK07';
+  return { k, d };
+}
+function tulisLok() {
+  const l = ls.get('ws:lok', null), a = AUTO(); if (!$('lokSt')) return;
+  $('lokAuto').checked = a;
+  $('lokSt').textContent = !a ? 'Mati. Zon dipilih sendiri daripada senarai.' : l ? `Lokasi GPS dikemas kini ${jam(l.t)}, ${tarikh(l.t)}${l.j ? `, ketepatan ±${l.j < 1000 ? Math.round(l.j) + ' m' : (l.j / 1000).toFixed(1) + ' km'}` : ''}.` : 'Menunggu lokasi GPS…';
+}
+function labelGps() { const l = ls.get('ws:lok', null); return AUTO() && l && l.k === S.zon && now() - l.t < 21600 ? ' · ikut GPS' : ''; }
+async function kemasLok(manual) {
+  if (lokP || (!manual && !AUTO())) return; if (!navigator.geolocation) { if (manual) toast('Peranti ini tidak menyokong lokasi'); return; }
+  try { if (!manual && navigator.permissions) { const p = await navigator.permissions.query({ name: 'geolocation' }); if (p.state === 'denied') { $('lokSt') && ($('lokSt').textContent = 'Kebenaran lokasi ditolak. Benarkan lokasi untuk laman ini dalam tetapan pelayar.'); return; } } } catch (e) { }
+  lokP = true;
+  navigator.geolocation.getCurrentPosition(async p => {
+    try {
+      const la = p.coords.latitude, lo = p.coords.longitude; kLok = [la, lo];
+      const lama = ls.get('ws:lok', null), sama = lama && lama.k && jarakKm(la, lo, lama.la, lama.lo) < 1;
+      const z = sama ? { k: lama.k, d: lama.d } : await zonDariGps(la, lo);
+      ls.set('ws:lok', { la, lo, j: p.coords.accuracy, t: now(), k: z.k, d: z.d });
+      if (AUTO() && z.k !== S.zon) { tukarZon(z.k); toast(`Lokasi semasa: zon ${z.k}${z.d ? ', ' + z.d : ''}`, 5000); }
+      tulisLok(); document.dispatchEvent(new CustomEvent('lokasi'));
+      if (manual) toast('Lokasi dikemas kini');
+    } finally { lokP = false; }
+  }, e => { lokP = false; if (manual || $('p-zon').classList.contains('on')) $('lokSt').textContent = e.code === 1 ? 'Kebenaran lokasi ditolak. Benarkan lokasi untuk laman ini dalam tetapan pelayar atau telefon.' : 'Lokasi tidak ditemui. Hidupkan GPS atau Perkhidmatan Lokasi.'; }, { timeout: 20000, maximumAge: 300000, enableHighAccuracy: false });
+}
+(() => { const l = ls.get('ws:lok', null); if (l && AUTO() && now() - l.t < 86400) kLok = [l.la, l.lo]; })();
+$('lokAuto').onchange = () => { ls.set('ws:autolok', $('lokAuto').checked); tulisLok(); if ($('lokAuto').checked) kemasLok(true); };
+$('lokSegar').onclick = () => kemasLok(true);
+for (const id of ['zonList', 'gpsOut']) $(id).addEventListener('click', e => { if (e.target.closest('[data-z]') && AUTO()) { ls.set('ws:autolok', false); tulisLok(); toast('Lokasi automatik dimatikan kerana zon dipilih sendiri'); } }, true);
+document.addEventListener('lokasi', () => { if ($('p-kiblat') && $('p-kiblat').classList.contains('on')) lukisK(); });
+document.addEventListener('laman', e => { if (e.detail === 'zon') tulisLok(); });
+document.addEventListener('visibilitychange', () => { const l = ls.get('ws:lok', null); if (!document.hidden && (!l || now() - l.t > 900)) kemasLok(); });
+setInterval(() => kemasLok(), 1800000); setTimeout(() => { tulisLok(); kemasLok(); }, 800);
