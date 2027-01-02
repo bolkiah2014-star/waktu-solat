@@ -151,22 +151,30 @@ function metaJaga() {
 }
 function mulaJaga() { if (!S.azan || jagaOn) return; const p = jaga.play(); if (p) p.then(() => { jagaOn = true; metaJaga(); }).catch(() => { }); }
 function hentiJaga() { jaga.pause(); jagaOn = false; }
-document.addEventListener('pointerup', mulaJaga);
+document.addEventListener('pointerup', () => { mulaJaga(); setTimeout(mulaJaga, 0); });
+document.addEventListener('click', () => setTimeout(mulaJaga, 0));
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.azan && jagaOn && jaga.paused) jaga.play().catch(() => { }); });
 setInterval(() => { if (!S.azan && jagaOn) hentiJaga(); else if (jagaOn && jaga.paused && $('azanSkrin').hidden) jaga.play().catch(() => { }); metaJaga(); }, 30000);
 jaga.addEventListener('pause', () => { if (jagaOn && !document.hidden) setTimeout(() => { if (jagaOn && jaga.paused) jaga.play().catch(() => { jagaOn = false; }); }, 1500); });
 
-/* ========== BUTANG KEMBALI: sekali tetap aktif, dua kali tutup ========== */
-let akhirKembali = 0;
+/* ========== BUTANG KEMBALI: di Utama, aplikasi tidak ditutup ==========
+   Chrome melangkau entri sejarah yang dibuat tanpa sentuhan pengguna, jadi penghadang
+   dibina semula setiap kali skrin disentuh. Tiga lapis penghadang menahan tiga kali tekan Kembali. */
 if (!history.state || !(history.state.root || history.state.jaga)) history.replaceState({ root: 1 }, '');
-if (history.state.root) history.pushState({ jaga: 1 }, '');
+let dalam = history.state.jaga || 0;
+function binaPenghadang() {
+  const s = history.state; if (!s || !(s.root || s.jaga) || (s.jaga || 0) !== dalam) return;
+  while (dalam < 3) { dalam++; history.pushState({ jaga: dalam }, ''); }
+}
+['pointerdown', 'keydown'].forEach(n => document.addEventListener(n, () => setTimeout(binaPenghadang, 0), true));
 window.addEventListener('popstate', e => {
-  if (!e.state || !e.state.root) return;
-  if (!$('p-utama').classList.contains('on')) { pergi('utama'); history.pushState({ jaga: 1 }, ''); return; }
-  if (Date.now() - akhirKembali < 3000) { hentiJaga(); history.back(); return; }
-  akhirKembali = Date.now(); history.pushState({ jaga: 1 }, '');
-  toast(S.azan ? 'Aplikasi masih aktif. Azan akan berkumandang apabila masuk waktu. Tekan butang Utama telefon untuk menyembunyikannya, atau tekan Kembali sekali lagi untuk menutup sepenuhnya.' : 'Tekan Kembali sekali lagi untuk menutup aplikasi.', 3000);
+  const s = e.state; if (!s || !(s.root || s.jaga)) return; const k = s.jaga || 0;
+  if (k >= dalam) { dalam = k; return; }
+  dalam = k;
+  if (!$('p-utama').classList.contains('on')) { pergi('utama'); return; }
+  mulaJaga();
+  toast(S.azan ? 'Aplikasi kekal aktif supaya azan berkumandang tepat pada waktunya. Tekan butang Utama (Home) telefon untuk meminimumkan aplikasi.' : 'Aplikasi kekal dibuka. Tekan butang Utama (Home) telefon untuk meminimumkannya.', 4500);
 });
-
 /* ========== PERINGATAN SUARA 5 MINIT SEBELUM BERBUKA (bulan Ramadan sahaja) ========== */
 const BUKA_TEKS = 'Masa untuk berbuka puasa tinggal 5 minit lagi.';
 function semakBerbuka() {

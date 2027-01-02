@@ -364,7 +364,7 @@ async function beritahu(tajuk, isi) {
 }
 
 /* ---------- pencetus azan ---------- */
-const TETINGKAP = 90; /* saat: azan masih dimainkan jika telefon lewat sedar */
+const TETINGKAP = 180; /* saat: azan masih dimainkan jika telefon lewat sedar */
 const sudah = ls.get('ws:sudah', {});
 function sekali(id, t) { if (sudah[id]) return false; Object.keys(sudah).forEach(k => { if (sudah[k] < t - 172800) delete sudah[k]; }); sudah[id] = t; ls.set('ws:sudah', sudah); return true; }
 function semakAzan(t) {
